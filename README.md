@@ -1,3 +1,3 @@
 # Ricktom Paul
 
-Résumé website, live at https://ricktompaul.github.io/
+Resume website, live at https://ricktompaul.github.io/
