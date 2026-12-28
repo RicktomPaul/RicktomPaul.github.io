@@ -23,7 +23,18 @@
   <script src="street.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="quick.html">Skip to the resume on one screen</a>
+  <a class="skip" href="quick.html">Skip to the one-page resume</a>
+  <header class="bar">
+    <a class="name" href="#about">Ricktom Paul</a>
+    <nav aria-label="Sections">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Work<span> experience</span></a>
+      <a href="#education">Education</a>
+      <a class="wide" href="#qualifications">Qualifications</a>
+    </nav>
+    <a class="get" href="assets/Ricktom-Paul-Resume.pdf" download="Ricktom-Paul-Resume.pdf">Resume<span> (PDF)</span></a>
+  </header>
   <main class="drive">
     <div class="stage">
       <section class="words hero" id="about" data-sign="Winnipeg">
@@ -31,126 +42,147 @@
         <p class="late">Bachelor of Science student in Winnipeg, Manitoba</p>
         <div class="actions late">
           <a class="solid" href="assets/Ricktom-Paul-Resume.pdf" download="Ricktom-Paul-Resume.pdf">Download resume (PDF)</a>
-          <a href="quick.html">See everything on one screen</a>
+          <a href="quick.html">Read the one-page resume</a>
         </div>
       </section>
-      <section class="words stop" id="skills" data-sign="Skills">
-        <h2>Technical skills</h2>
-        <dl class="big">
-          <div><dt>Programming</dt><dd>Java, Python, C++, R</dd></div>
-          <div><dt>Web development</dt><dd>JavaScript, TypeScript, CSS</dd></div>
-          <div><dt>Databases</dt><dd>SQL</dd></div>
-        </dl>
+      <section class="chapter" aria-labelledby="technical-title">
+        <h2 id="technical-title">Technical skills</h2>
+        <article class="words stop" id="skills" data-sign="Skills">
+          <dl class="big">
+            <div><dt>Programming</dt><dd>Java, Python, C++, R</dd></div>
+            <div><dt>Web development</dt><dd>JavaScript, TypeScript, CSS</dd></div>
+            <div><dt>Databases</dt><dd>SQL</dd></div>
+          </dl>
+        </article>
       </section>
-      <section class="words stop" id="projects" data-sign="Live Transit">
-        <h2>Winnipeg Live Transit</h2>
-        <p>A live map that estimates the position of Winnipeg Transit buses from timetables and delay data. It shows speed, next stop and arrivals, and includes a trip planner.</p>
-        <p>Built in 2026 with Python, FastAPI, JavaScript and WebSocket</p>
+      <section class="chapter" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <article class="words stop" id="projects" data-sign="Live Transit">
+          <h3>Winnipeg Live Transit</h3>
+          <p>A live map that estimates the position of Winnipeg Transit buses from timetables and delay data. It shows speed, next stop and arrivals, and includes a trip planner.</p>
+          <p>Built in 2026 with Python, FastAPI, JavaScript and WebSocket</p>
+        </article>
+        <article class="words stop" id="map" data-sign="Travel Map">
+          <h3>Canada Travel Map</h3>
+          <p>An interactive map for tracking which of Canada’s 293 census divisions you have visited. It includes travel guides, a multi-stop trip planner with budgets, and poster and PDF downloads.</p>
+          <p>Built in 2026 with React, JavaScript, CSS and D3</p>
+          <div class="actions"><a class="solid" href="https://ricktompaul.github.io/canada-travel/">Visit Canada Travel Map</a></div>
+          <div class="board" id="map-demo" role="group" aria-label="Mark the places you have visited">
+            <div class="tiles">
+              <button type="button" aria-pressed="false" aria-label="Yukon" style="grid-area:1/1"><span>YT</span></button>
+              <button type="button" aria-pressed="false" aria-label="Northwest Territories" style="grid-area:1/2"><span>NT</span></button>
+              <button type="button" aria-pressed="false" aria-label="Nunavut" style="grid-area:1/3"><span>NU</span></button>
+              <button type="button" aria-pressed="false" aria-label="British Columbia" style="grid-area:2/1"><span>BC</span></button>
+              <button type="button" aria-pressed="false" aria-label="Alberta" style="grid-area:2/2"><span>AB</span></button>
+              <button type="button" aria-pressed="false" aria-label="Saskatchewan" style="grid-area:2/3"><span>SK</span></button>
+              <button type="button" aria-pressed="false" aria-label="Manitoba" style="grid-area:2/4"><span>MB</span></button>
+              <button type="button" aria-pressed="false" aria-label="Ontario" style="grid-area:2/5"><span>ON</span></button>
+              <button type="button" aria-pressed="false" aria-label="Quebec" style="grid-area:2/6"><span>QC</span></button>
+              <button type="button" aria-pressed="false" aria-label="Newfoundland and Labrador" style="grid-area:2/7"><span>NL</span></button>
+              <button type="button" aria-pressed="false" aria-label="New Brunswick" style="grid-area:3/6"><span>NB</span></button>
+              <button type="button" aria-pressed="false" aria-label="Prince Edward Island" style="grid-area:3/7"><span>PE</span></button>
+              <button type="button" aria-pressed="false" aria-label="Nova Scotia" style="grid-area:3/8"><span>NS</span></button>
+              </div>
+            <p class="result" aria-live="polite">Press the places you have visited</p>
+          </div>
+        </article>
       </section>
-      <section class="words stop" id="map" data-sign="Travel Map">
-        <h2>Canada Travel Map</h2>
-        <p>An interactive map for tracking which of Canada’s 293 census divisions you have visited. It includes travel guides, a multi-stop trip planner with budgets, and poster and PDF downloads.</p>
-        <p>Built in 2026 with React, JavaScript, CSS and D3</p>
-        <div class="actions"><a class="solid" href="https://ricktompaul.github.io/canada-travel/">Visit Canada Travel Map</a></div>
-        <div class="board" id="map-demo" role="group" aria-label="Mark the places you have visited">
-          <div class="tiles">
-            <button type="button" aria-pressed="false" aria-label="Yukon" style="grid-area:1/1"><span>YT</span></button>
-            <button type="button" aria-pressed="false" aria-label="Northwest Territories" style="grid-area:1/2"><span>NT</span></button>
-            <button type="button" aria-pressed="false" aria-label="Nunavut" style="grid-area:1/3"><span>NU</span></button>
-            <button type="button" aria-pressed="false" aria-label="British Columbia" style="grid-area:2/1"><span>BC</span></button>
-            <button type="button" aria-pressed="false" aria-label="Alberta" style="grid-area:2/2"><span>AB</span></button>
-            <button type="button" aria-pressed="false" aria-label="Saskatchewan" style="grid-area:2/3"><span>SK</span></button>
-            <button type="button" aria-pressed="false" aria-label="Manitoba" style="grid-area:2/4"><span>MB</span></button>
-            <button type="button" aria-pressed="false" aria-label="Ontario" style="grid-area:2/5"><span>ON</span></button>
-            <button type="button" aria-pressed="false" aria-label="Quebec" style="grid-area:2/6"><span>QC</span></button>
-            <button type="button" aria-pressed="false" aria-label="Newfoundland and Labrador" style="grid-area:2/7"><span>NL</span></button>
-            <button type="button" aria-pressed="false" aria-label="New Brunswick" style="grid-area:3/6"><span>NB</span></button>
-            <button type="button" aria-pressed="false" aria-label="Prince Edward Island" style="grid-area:3/7"><span>PE</span></button>
-            <button type="button" aria-pressed="false" aria-label="Nova Scotia" style="grid-area:3/8"><span>NS</span></button>
-            </div>
-          <p class="result" aria-live="polite">Press the places you have visited</p>
-        </div>
+      <section class="chapter" aria-labelledby="work-title">
+        <h2 id="work-title">Work experience</h2>
+        <nav class="jobs" aria-label="Jobs">
+          <a href="#experience"><span>Siloam Mission</span> <span>Mar 2026 – Present</span></a>
+          <a href="#greta"><span>GRETA Bar</span> <span>2026 – Present</span></a>
+          <a href="#convention-centre"><span>RBC Convention Centre</span> <span>2024 – 2026</span></a>
+          <a href="#little-brown-jug"><span>Little Brown Jug</span> <span>2024 – 2025</span></a>
+          <a href="#metlife"><span>MetLife Alico</span> <span>2021 – 2023</span></a>
+        </nav>
+        <article class="words stop" id="experience" data-sign="Siloam">
+          <h3>Security Guard, Siloam Mission</h3>
+          <p class="when">Mar 2026 – Present, employed by Tacit Investigation</p>
+          <ul>
+            <li>Welcome clients and visitors and answer questions at Siloam Mission.</li>
+            <li>Follow access control procedures, report concerns and help resolve conflicts.</li>
+          </ul>
+        </article>
+        <article class="words stop" id="greta" data-sign="GRETA Bar">
+          <h3>Security Guard, GRETA Bar</h3>
+          <p class="when">2026 – Present</p>
+          <ul>
+            <li>Check identification at the door and explain venue policies to guests.</li>
+            <li>Address guest concerns calmly and work with staff to keep the venue safe.</li>
+          </ul>
+        </article>
+        <article class="words stop" id="convention-centre" data-sign="Convention">
+          <h3>Banquet Server / Bartender, RBC Convention Centre</h3>
+          <p class="when">2024 – 2026</p>
+          <ul>
+            <li>Served food and drinks to guests at banquets and other events.</li>
+            <li>Coordinated with teammates to handle guest requests and keep service on schedule.</li>
+          </ul>
+        </article>
+        <article class="words stop" id="little-brown-jug" data-sign="Brown Jug">
+          <h3>Bartender, Little Brown Jug</h3>
+          <p class="when">2024 – 2025</p>
+          <ul>
+            <li>Served drinks promptly and followed responsible beverage service regulations.</li>
+          </ul>
+        </article>
+        <article class="words stop" id="metlife" data-sign="MetLife">
+          <h3>Sales Executive, MetLife Alico</h3>
+          <p class="when">2021 – 2023</p>
+          <ul>
+            <li>Assessed clients’ needs and recommended insurance coverage to match.</li>
+            <li>Built client relationships and met sales targets for financial protection products.</li>
+            <li>Kept client records accurate and followed compliance procedures.</li>
+          </ul>
+        </article>
       </section>
-      <section class="words stop" id="experience" data-sign="Siloam">
-        <h2>Siloam Mission</h2>
-        <p>Security Guard, Tacit Investigation<br>Mar 2026 – Present</p>
-        <ul>
-          <li>Welcome clients and visitors and answer questions at Siloam Mission.</li>
-          <li>Follow access control procedures, report concerns and help resolve conflicts.</li>
-        </ul>
+      <section class="chapter" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <article class="words stop" id="education" data-sign="University">
+          <dl class="big">
+            <div><dt>Bachelor of Science</dt><dd>University of Manitoba<br>2024 – Present</dd></div>
+            <div><dt>Diploma in Management and Leadership</dt><dd>Dolphin Training Center<br>2020 – 2022</dd></div>
+          </dl>
+        </article>
       </section>
-      <section class="words stop" id="greta" data-sign="GRETA Bar">
-        <h2>GRETA Bar</h2>
-        <p>Security Guard<br>2026 – Present</p>
-        <ul>
-          <li>Check identification at the door and explain venue policies to guests.</li>
-          <li>Address guest concerns calmly and work with staff to keep the venue safe.</li>
-        </ul>
+      <section class="chapter" aria-labelledby="qualifications-title">
+        <h2 id="qualifications-title">Qualifications</h2>
+        <article class="words stop" id="qualifications" data-sign="The Forks">
+          <dl>
+            <div><dt>Client service &amp; sales</dt><dd>Client relationship management, needs assessment, consultative sales and customer service</dd></div>
+            <div><dt>Security &amp; operations</dt><dd>Conflict resolution, identity verification, documentation and regulatory compliance</dd></div>
+            <div><dt>Workplace skills</dt><dd>Teamwork and digital literacy</dd></div>
+            <div><dt>Certifications</dt><dd>Manitoba Security Guard Licence and Responsible Serve</dd></div>
+            <div><dt>Languages</dt><dd>Fluent in English, Bangla and Hindi</dd></div>
+          </dl>
+        </article>
       </section>
-      <section class="words stop" id="convention-centre" data-sign="Convention">
-        <h2>RBC Convention Centre</h2>
-        <p>Banquet Server / Bartender<br>2024 – 2026</p>
-        <ul>
-          <li>Served food and drinks to guests at banquets and other events.</li>
-          <li>Coordinated with teammates to handle guest requests and keep service on schedule.</li>
-        </ul>
-      </section>
-      <section class="words stop" id="little-brown-jug" data-sign="Brown Jug">
-        <h2>Little Brown Jug</h2>
-        <p>Bartender<br>2024 – 2025</p>
-        <ul>
-          <li>Served drinks promptly and followed responsible beverage service regulations.</li>
-        </ul>
-      </section>
-      <section class="words stop" id="metlife" data-sign="MetLife">
-        <h2>MetLife Alico</h2>
-        <p>Sales Executive<br>2021 – 2023</p>
-        <ul>
-          <li>Assessed clients’ needs and recommended insurance coverage to match.</li>
-          <li>Built client relationships and met sales targets for financial protection products.</li>
-          <li>Kept client records accurate and followed compliance procedures.</li>
-        </ul>
-      </section>
-      <section class="words stop" id="education" data-sign="University">
-        <h2>Education</h2>
-        <dl class="big">
-          <div><dt>Bachelor of Science</dt><dd>University of Manitoba<br>2024 – Present</dd></div>
-          <div><dt>Diploma in Management and Leadership</dt><dd>Dolphin Training Center<br>2020 – 2022</dd></div>
-        </dl>
-      </section>
-      <section class="words stop" id="qualifications" data-sign="The Forks">
-        <h2>Qualifications</h2>
-        <dl>
-          <div><dt>Client service &amp; sales</dt><dd>Client relationship management, needs assessment, consultative sales and customer service</dd></div>
-          <div><dt>Security &amp; operations</dt><dd>Conflict resolution, identity verification, documentation and regulatory compliance</dd></div>
-          <div><dt>Workplace skills</dt><dd>Teamwork and digital literacy</dd></div>
-          <div><dt>Certifications</dt><dd>Manitoba Security Guard Licence and Responsible Serve</dd></div>
-          <div><dt>Languages</dt><dd>Fluent in English, Bangla and Hindi</dd></div>
-        </dl>
-      </section>
-      <section class="words stop" id="links" data-sign="Last stop">
-        <h2>Last stop</h2>
-        <p>I study at the University of Manitoba and work in security at Siloam Mission and GRETA Bar. My background also includes hospitality and insurance sales.</p>
-        <div class="actions">
-          <a class="solid" href="assets/Ricktom-Paul-Resume.pdf" download="Ricktom-Paul-Resume.pdf">Download resume (PDF)</a>
-          <a href="https://github.com/RicktomPaul" rel="me">GitHub profile</a>
-          <a href="#about">Ride again</a>
-          <a href="https://open-meteo.com/">Weather by Open-Meteo</a>
-        </div>
+      <section class="chapter" aria-labelledby="resume-title">
+        <h2 id="resume-title">Resume and links</h2>
+        <article class="words stop" id="links" data-sign="Resume">
+          <p>I study at the University of Manitoba and work in security at Siloam Mission and GRETA Bar. My background also includes hospitality and insurance sales.</p>
+          <div class="actions">
+            <a class="solid" href="assets/Ricktom-Paul-Resume.pdf" download="Ricktom-Paul-Resume.pdf">Download resume (PDF)</a>
+            <a href="https://github.com/RicktomPaul" rel="me">GitHub profile</a>
+            <a href="#about">Ride again</a>
+            <a href="https://open-meteo.com/">Weather by Open-Meteo</a>
+          </div>
+        </article>
       </section>
       <nav class="route" aria-label="Bus stops">
         <a href="#about"><span>Ricktom Paul</span></a>
         <a href="#skills"><span>Technical skills</span></a>
-        <a href="#projects"><span>Winnipeg Live Transit</span></a>
-        <a href="#map"><span>Canada Travel Map</span></a>
-        <a href="#experience"><span>Siloam Mission</span></a>
-        <a href="#greta"><span>GRETA Bar</span></a>
-        <a href="#convention-centre"><span>RBC Convention Centre</span></a>
-        <a href="#little-brown-jug"><span>Little Brown Jug</span></a>
-        <a href="#metlife"><span>MetLife Alico</span></a>
+        <a href="#projects"><span>Project: Winnipeg Live Transit</span></a>
+        <a href="#map"><span>Project: Canada Travel Map</span></a>
+        <a href="#experience"><span>Work experience: Siloam Mission</span></a>
+        <a href="#greta"><span>Work experience: GRETA Bar</span></a>
+        <a href="#convention-centre"><span>Work experience: RBC Convention Centre</span></a>
+        <a href="#little-brown-jug"><span>Work experience: Little Brown Jug</span></a>
+        <a href="#metlife"><span>Work experience: MetLife Alico</span></a>
         <a href="#education"><span>Education</span></a>
         <a href="#qualifications"><span>Qualifications</span></a>
-        <a href="#links"><span>Last stop</span></a>
+        <a href="#links"><span>Resume and links</span></a>
       </nav>
     </div>
   </main>
