@@ -24,8 +24,8 @@
       if (localStorage.getItem('rp-theme') === 'dark') document.documentElement.classList.add('dark');
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=daf01796">
-  <script src="main.js?v=be8326c6" defer></script>
+  <link rel="stylesheet" href="style.css?v=dd89c8e2">
+  <script src="main.js?v=45459722" defer></script>
 </head>
 <body>
   <a class="skip" href="#experience">Skip to work experience</a>
@@ -37,17 +37,24 @@
       <a href="#experience">Work<span> experience</span></a>
       <a href="#education">Education</a>
       <a class="wide" href="#qualifications">Qualifications</a>
-      <a class="wide" href="#contact">Contact</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <a class="get" href="assets/Ricktom-Paul-Resume.pdf" download="Ricktom-Paul-Resume.pdf">Resume<span> (PDF)</span></a>
+    <a class="get" href="assets/Ricktom-Paul-Resume.pdf" download="Ricktom-Paul-Resume.pdf" aria-label="Download resume (PDF)">
+      <span class="download">Resume</span><span> (PDF)</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    </a>
   </header>
   <main>
     <section class="panel" id="about" aria-labelledby="name">
       <h1 id="name">Ricktom Paul</h1>
       <p class="summary">Bachelor of Science student at the University of Manitoba with experience in security, hospitality and sales. Skilled in checking identification, resolving guest concerns and helping clients choose insurance coverage.</p>
-      <h2 id="contact">Contact</h2>
+      <div class="contact-heading">
+        <h2 id="contact">Contact</h2>
+        <a href="assets/Ricktom-Paul.vcf" download="Ricktom-Paul.vcf">Save contact</a>
+      </div>
       <p class="reach"><a href="mailto:paulricktom@gmail.com">paulricktom@gmail.com</a> <button class="copy" type="button" data-copy="paulricktom@gmail.com" aria-label="Copy email address" hidden>Copy</button></p>
       <p class="reach"><a href="tel:+14317888601">431-788-8601</a> <button class="copy" type="button" data-copy="431-788-8601" aria-label="Copy phone number" hidden>Copy</button></p>
+      <span id="copy-status" role="status"></span>
       <h2 id="skills">Technical skills</h2>
       <dl>
         <div><dt>Programming</dt><dd>Java, <span data-skill>Python</span>, C++, R</dd></div>

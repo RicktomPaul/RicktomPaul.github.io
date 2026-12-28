@@ -20,8 +20,8 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/night/bridge.webp" as="image" media="(min-height:560px)">
-  <link rel="stylesheet" href="street.css?v=d93d8e58">
-  <script src="street.js?v=df256a46" defer></script>
+  <link rel="stylesheet" href="street.css?v=93fdf504">
+  <script src="street.js?v=b8265d97" defer></script>
 </head>
 <body>
   <a class="skip" href="quick.html">Skip to the one-page resume</a>
@@ -33,9 +33,12 @@
       <a href="#experience">Work<span> experience</span></a>
       <a href="#education">Education</a>
       <a class="wide" href="#qualifications">Qualifications</a>
-      <a class="wide" href="#contact">Contact</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <a class="get" href="assets/Ricktom-Paul-Resume.pdf" download="Ricktom-Paul-Resume.pdf">Resume<span> (PDF)</span></a>
+    <a class="get" href="assets/Ricktom-Paul-Resume.pdf" download="Ricktom-Paul-Resume.pdf" aria-label="Download resume (PDF)">
+      <span class="download">Resume</span><span> (PDF)</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    </a>
   </header>
   <main class="drive">
     <div class="stage">
@@ -161,17 +164,61 @@
           </dl>
         </article>
       </section>
-      <section class="chapter" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <article class="words stop" id="contact" data-sign="Contact">
-          <p class="reach"><a href="mailto:paulricktom@gmail.com">paulricktom@gmail.com</a> <button class="copy" type="button" data-copy="paulricktom@gmail.com" aria-label="Copy email address" hidden>Copy</button></p>
-          <p class="reach"><a href="tel:+14317888601">431-788-8601</a> <button class="copy" type="button" data-copy="431-788-8601" aria-label="Copy phone number" hidden>Copy</button></p>
-          <div class="actions">
-            <a class="solid" href="assets/Ricktom-Paul-Resume.pdf" download="Ricktom-Paul-Resume.pdf">Download resume (PDF)</a>
-            <a href="https://github.com/RicktomPaul" rel="me">GitHub profile</a>
-            <a href="#about">Ride again</a>
+      <section class="chapter terminus" aria-labelledby="contact-title">
+        <article class="words stop" id="contact" data-sign="Contact" tabindex="-1">
+          <div class="greeting">
+            <h2 id="contact-title"><span class="sr-only">Contact Ricktom Paul. </span>Let’s talk<span class="period">.</span></h2>
+            <div class="local">
+              <span>Winnipeg, <span class="province">Manitoba</span><abbr title="Manitoba">MB</abbr></span>
+              <span class="clock" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path id="hours" d="M12 12V8"/><path id="minutes" d="M12 12V5.5"/></svg>
+                <time></time>
+              </span>
+            </div>
           </div>
-          <img class="portrait" src="assets/ricktom-paul.webp" width="800" height="1000" alt="Ricktom Paul" decoding="async" fetchpriority="low">
+          <figure class="print">
+            <div class="paper">
+              <img class="portrait" src="assets/ricktom-paul.webp?v=de58cb80" width="800" height="1000" alt="Ricktom Paul" decoding="async" fetchpriority="low">
+              <img class="signature" src="assets/ricktom-paul.svg" alt="" width="180" height="50">
+            </div>
+          </figure>
+          <div class="channels">
+            <div class="reach">
+              <a href="mailto:paulricktom@gmail.com">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.67 1.67 0 0 0 2 0l8-6"/></svg>
+                <span>paulricktom@gmail.com</span>
+              </a>
+              <button class="copy" type="button" aria-label="Copy email address" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5v-.5A2 2 0 0 0 13.5 2.5h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/></svg>
+                <span class="feedback" aria-hidden="true">Copy email</span>
+              </button>
+            </div>
+            <div class="reach">
+              <a href="tel:+14317888601">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 2.5 2.15 5.2a1.8 1.8 0 0 1-.4 2l-1.2 1.18a15.1 15.1 0 0 0 5.1 5.1l1.2-1.2a1.8 1.8 0 0 1 2-.4l5.15 2.1v2a3.3 3.3 0 0 1-3.7 3C10 20.45 3.55 14 2.52 6.2a3.3 3.3 0 0 1 3-3.7Z"/></svg>
+                <span>+1 431 788 8601</span>
+              </a>
+              <button class="copy" type="button" aria-label="Copy phone number" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5v-.5A2 2 0 0 0 13.5 2.5h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/></svg>
+                <span class="feedback" aria-hidden="true">Copy phone</span>
+              </button>
+            </div>
+            <span class="sr-only" role="status"></span>
+          </div>
+          <div class="contact-actions">
+            <a class="save" href="assets/Ricktom-Paul.vcf" download="Ricktom-Paul.vcf">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 20.5v-1A5.5 5.5 0 0 1 7.5 14h3a5.5 5.5 0 0 1 5.5 5.5v1M19 7v6m-3-3h6"/></svg>
+              Save contact
+            </a>
+            <a href="https://github.com/RicktomPaul" rel="me">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23.96-.26 1.98-.4 3-.4s2.04.14 3 .4c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.11.81 2.24v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>
+              GitHub
+            </a>
+            <a class="again" href="#about">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1.5 7M3 4v6h6"/></svg>
+              Ride again
+            </a>
+          </div>
         </article>
       </section>
       <nav class="route" aria-label="Bus stops">
