@@ -1,1 +1,364 @@
-(()=>{const M=document.documentElement,i=e=>document.querySelector(e),h=matchMedia("(prefers-reduced-motion: reduce)"),ne=matchMedia("(min-width:1000px)"),ae=()=>h.matches?"auto":"smooth",O=i("#theme");function N(e){M.classList.toggle("dark",e),O.setAttribute("aria-pressed",String(e))}N(M.classList.contains("dark"));O.hidden=!1;O.addEventListener("click",e=>{const t=!M.classList.contains("dark");if(e.detail&&!h.matches&&document.startViewTransition){const{clientX:n,clientY:a}=e,r=Math.hypot(Math.max(n,innerWidth-n),Math.max(a,innerHeight-a));document.startViewTransition(()=>N(t)).ready.then(()=>M.animate({clipPath:[`circle(0 at ${n}px ${a}px)`,`circle(${r}px at ${n}px ${a}px)`]},{duration:650,easing:"cubic-bezier(.77,0,.175,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{})}else N(t);try{localStorage.setItem("rp-theme",t?"dark":"light")}catch{}});const $=i(".entries"),k=i(".line"),he=k.querySelector("i"),m=k.querySelector("svg"),v=[...$.querySelectorAll("article")],re=[...document.querySelectorAll(".bar nav a")];let J,z=!1,K=!1,C=null,w=1,Y=1,Q=0,p=0,f=0,V=[],d=0,D=0,j=0;k.hidden=!1;M.classList.add("routed");const L=()=>Math.max(0,M.scrollHeight-innerHeight),y=()=>Math.min(L(),Math.max(0,p-innerHeight*.4)),A=()=>{const e=L()-y();return e>0?Math.max(0,Math.min(1,(scrollY-y())/e))*f:0};function P(){const e=$.getBoundingClientRect().top+scrollY,t=v.map(n=>n.getBoundingClientRect().top+scrollY+14);p=t[0],f=t.at(-1)-p,V=t.map(n=>n-p),k.style.top=p-e+"px",k.style.height=f+"px",ie()}function W(){m.style.translate=`0 ${d.toFixed(1)}px`,he.style.transform=`scaleY(${f?d/f:0})`;let e=0;v.forEach((r,s)=>{const o=d>=V[s]-6;o!==r.classList.contains("passed")&&(r.classList.toggle("passed",o),o&&z&&ye(r)),o&&(e=s)});const t=scrollY<y(),a=location.hash==="#contact"&&(t||scrollY<1)&&i("#contact").getBoundingClientRect().bottom>B.offsetHeight?"contact":t?"skills":v[e].closest("section").id;a!==J&&(J=a,re.forEach(r=>r.hash==="#"+a?r.setAttribute("aria-current","true"):r.removeAttribute("aria-current")),ie()),z&&!K&&f&&d>f-1&&(K=!0,[...v].reverse().forEach((r,s)=>de(r,s*55)))}function se(e){const t=Math.min((e-j)/1e3,.03333333333333333),n=A()-d;j=e,d=Math.abs(n)<.4?A():d+n*(1-Math.exp(-t*13)),Math.abs(n)>3&&m.classList.toggle("back",n<0);const a=Math.min(Math.abs(n)/260,1),r=C?1.18:1;w+=(1+a*.2-w)*Math.min(1,t*14),Y+=(r-Y)*Math.min(1,t*18),m.style.scale=`${(Y*(2-w)).toFixed(3)} ${(Y*w).toFixed(3)}`,m.classList.toggle("braking",a>.01&&a<Q),Q=a,W(),D=d===A()&&Math.abs(w-1)<.004&&Math.abs(Y-r)<.004?0:requestAnimationFrame(se)}function E(){if(h.matches){d=A(),W();return}D||(j=performance.now(),D=requestAnimationFrame(se))}addEventListener("scroll",E,{passive:!0});new ResizeObserver(()=>{P(),E()}).observe($);addEventListener("resize",()=>{P(),E()});function oe(e,t=ae()){const n=V[v.findIndex(a=>e.contains(a))];scrollTo({top:y()+n/f*(L()-y()),behavior:t})}function U(e,t){const n=e.length>1&&document.getElementById(e.slice(1));if(!n)return!1;const a=n.closest(".entries section");a?oe(n.matches("article")?n:a,t):scrollTo({top:n.id!=="about"&&!ne.matches?Math.max(0,n.getBoundingClientRect().top+scrollY-80):0,behavior:t}),z&&t==="smooth"&&n.matches(".panel h2")&&(n.id==="contact"?[n,...document.querySelectorAll(".reach")]:[n,...document.querySelectorAll(".panel dl > div")]).forEach((o,c)=>g(o,[{transform:"none"},{transform:"translateX(14px)",offset:.35},{transform:"none"}],460,{delay:c*50}));const r=n.matches("h1,h2")?n:n.querySelector("h1,h2,h3");return r&&(r.tabIndex=-1,r.focus({preventScroll:!0})),!0}document.addEventListener("click",e=>{const t=e.target.closest('a[href^="#"]');!t||!U(t.hash,e.detail?ae():"auto")||(e.preventDefault(),history.replaceState(null,"",t.hash),E())});addEventListener("hashchange",()=>U(location.hash,"auto"));m.addEventListener("pointerdown",e=>{const t=p-y(),n=p+f-L();e.button||n-t<40||(e.preventDefault(),m.setPointerCapture(e.pointerId),C={id:e.pointerId,start:t,span:n-t,offset:e.clientY-(p+d-scrollY)},E())});m.addEventListener("pointermove",e=>{if(C?.id!==e.pointerId)return;const t=Math.max(0,Math.min(1,(e.clientY-C.offset-C.start)/C.span));scrollTo(0,y()+t*(L()-y()))});for(const e of["pointerup","pointercancel"])m.addEventListener(e,()=>{C=null,E()});const R=i(".found"),ce="Press an underlined skill to see where it was used. Drag the bus to move through the page.";R.textContent=ce;const Z=[...document.querySelectorAll("[data-skill]")].map(e=>{const t=document.createElement("button");return t.type="button",t.textContent=e.textContent,t.setAttribute("aria-pressed","false"),e.replaceWith(t),t});let _=0;Z.forEach(e=>e.addEventListener("click",t=>{const n=e.getAttribute("aria-pressed")!=="true",a=e.textContent;Z.forEach(c=>c.setAttribute("aria-pressed",String(n&&c===e)));const r=[...document.querySelectorAll(".tech")].filter(c=>(c.classList.remove("used"),n&&c.textContent===a)),s=++_;if(document.querySelectorAll(".fly").forEach(c=>c.remove()),r.forEach((c,u)=>{t.detail&&!h.matches?pe(e,c,u*90,()=>s===_):c.classList.add("used")}),R.textContent=n?`${a} is used in ${r.map(c=>c.closest("article").querySelector("h3").textContent).join(" and ")}.`:ce,g(R,[{opacity:0,transform:"translateY(8px)"},{}],240),!r.length)return;const o=r[0].getBoundingClientRect();ne.matches&&(o.top<60||o.bottom>innerHeight)&&oe(r[0].closest("article"))}));function pe(e,t,n,a){const r=e.getBoundingClientRect(),s=document.createElement("span");s.className="fly",s.textContent=e.textContent,s.setAttribute("aria-hidden","true"),document.body.append(s);const o=performance.now()+n;requestAnimationFrame(function c(u){if(!a())return s.remove();const S=Math.max(0,Math.min(1,(u-o)/640)),G=t.getBoundingClientRect(),X=1-(1-S)**3,me=r.left+(G.left-r.left)*X,fe=r.top+(G.top-r.top)*X-Math.sin(Math.PI*X)*46;if(s.style.transform=`translate(${me}px,${fe}px)`,S<1)return requestAnimationFrame(c);s.remove(),t.classList.add("used"),g(t,[{transform:"scale(1.18)"},{}],280)})}const le="cubic-bezier(.23,1,.32,1)";function g(e,t,n,a){if(!h.matches)return e.animate(t,{duration:n,easing:le,fill:"backwards",...a})}const B=i(".bar"),F=document.createElement("i");F.className="marker";B.append(F);function ie(){const t=re.find(n=>n.hasAttribute("aria-current"))?.getBoundingClientRect();F.style.opacity=t?.width?1:0,t?.width&&(F.style.transform=`translateX(${t.left-B.getBoundingClientRect().left}px) scaleX(${t.width/100})`)}function de(e,t=0){g(e,[{transform:"none"},{transform:"scale(1.6)",offset:.35},{transform:"none"}],420,{delay:t,pseudoElement:"::before"})}function ye(e){de(e),g(e.querySelector("h3")??e.querySelector("dt"),[{transform:"none"},{transform:"translateX(8px)",offset:.35},{transform:"none"}],420),e.querySelectorAll("li").forEach((t,n)=>g(t,[{transform:"none"},{transform:"translateY(-6px) rotate(90deg)",offset:.4},{transform:"rotate(90deg)"}],380,{delay:60+n*70,pseudoElement:"::before"}))}const x=i("#name");x.setAttribute("aria-label",x.textContent);x.replaceChildren(...x.textContent.split(" ").flatMap((e,t)=>{const n=document.createElement("span");return n.className="word",n.setAttribute("aria-hidden","true"),n.append(...[...e].map(a=>Object.assign(document.createElement("span"),{textContent:a}))),t?[" ",n]:[n]}));const H=[...x.querySelectorAll(".word span")],ue=(e,t=0)=>g(e,[{transform:"none",easing:le},{transform:"translateY(-.16em) rotate(-5deg)",offset:.35,easing:"cubic-bezier(.77,0,.175,1)"},{transform:"none"}],460,{delay:t});x.addEventListener("pointerover",e=>{e.pointerType==="mouse"&&H.includes(e.target)&&ue(e.target)});x.addEventListener("click",()=>H.forEach((e,t)=>ue(e,t*35)));let T=[];function l(e,t){const n=t.flatMap(([a,r,s,o])=>a?[g(a,r,s,o)]:[]);n.forEach(a=>a.pause()),T.push({host:e,motions:n})}const b=[{opacity:0,transform:"translateX(-28px)"},{}],q=[{opacity:0,transform:"translateY(16px)"},{}],ee=[{transform:"scale(0)"},{}];function te(e,t,n,a,r=q){const s=e.textContent,o=s.split(t).map(u=>Object.assign(document.createElement("span"),{className:"piece",textContent:u}));return e.replaceChildren(...o.flatMap((u,S)=>S&&t?[t,u]:[u])),[o.map((u,S)=>[u,r,380,{delay:a+S*n}]),()=>e.replaceChildren(s)]}function I(e=!1){const t=scrollY>=L()-2,n=innerHeight*.93;T=T.filter(({host:a,motions:r})=>{const s=a.getBoundingClientRect();return!e&&!t&&s.top>n?!0:(r.forEach(o=>e||s.bottom<0?o.finish():o.play()),!1)})}function ge(){l(x,H.map((a,r)=>[a,[{opacity:0,transform:"translateX(-1.1em)"},{}],700,{delay:(H.length-1-r)*32}])),l(B,[...B.querySelectorAll("a")].map((a,r)=>[a,[{opacity:0,transform:"translateY(-100%)"},{}],380,{delay:r*35}]));const e=i(".summary"),[t,n]=te(e," ",11,180);l(e,t),T.at(-1).motions.at(-1).finished.then(n,()=>{}),[i("#contact"),...document.querySelectorAll(".reach")].forEach((a,r)=>l(a,[[a,b,420,{delay:200+r*60}]])),l(i("#skills"),[[i("#skills"),b,420,{delay:260}]]),[...document.querySelectorAll(".panel dl > div")].forEach((a,r)=>l(a,[[a.querySelector("dt"),b,420,{delay:320+r*70}],[a.querySelector("dd"),q,420,{delay:370+r*70}]])),l(R,[[R,q,420,{delay:560}]]),l(i(".links"),[...i(".links").children].map((a,r)=>[a,q,420,{delay:620+r*60}])),l($,[[k,[{transform:"scaleY(0)"},{}],900,{delay:200,pseudoElement:"::before"}],[m,[{opacity:0},{}],200,{delay:200}]]),$.querySelectorAll("h2").forEach(a=>l(a,[[a,[{clipPath:"inset(0 0 100% 0)",transform:"translateY(60%)"},{clipPath:"inset(-10% -10% -30% -10%)",transform:"none"}],560]])),v.forEach(a=>{l(a,[[a,ee,360,{pseudoElement:"::before"}],[a.querySelector("h3"),b,460,{delay:40}],[a.querySelector(".place"),b,460,{delay:90}]]);const r=a.querySelector(".when");if(r){const[s,o]=te(r,"",16,120,[{opacity:0,transform:"translateY(-90%)"},{}]);l(r,s),T.at(-1).motions.at(-1).finished.then(o,()=>{})}a.querySelectorAll("p:not(.place,.when)").forEach(s=>l(s,[[s,q,420,{delay:130}]])),a.querySelectorAll("li").forEach((s,o)=>l(s,[[s,b,420,{delay:130+o*60}],[s,ee,320,{delay:240+o*60,pseudoElement:"::before"}]])),a.querySelectorAll("dl > div").forEach((s,o)=>l(s,[[s.querySelector("dt"),b,420,{delay:o%2*70}],[s.querySelector("dd"),q,420,{delay:60+o%2*70}]]))})}addEventListener("scroll",()=>I(),{passive:!0});addEventListener("resize",()=>I());addEventListener("beforeprint",()=>I(!0));h.addEventListener("change",()=>{h.matches&&(I(!0),m.style.scale="")});document.fonts.ready.then(()=>{P(),E()});h.matches||ge();document.querySelectorAll(".copy").forEach(e=>{const t=i("#copy-status"),n=e.getAttribute("aria-label");let a;const r=(s,o,c)=>{e.textContent=s,e.setAttribute("aria-label",o),e.classList.toggle("done",c)};e.hidden=!1,e.addEventListener("click",async()=>{clearTimeout(a),t.textContent="";try{await navigator.clipboard.writeText(e.dataset.copy),t.textContent=n.replace("Copy","Copied")+".",r("Copied",t.textContent,!0)}catch{const s=document.createRange();s.selectNodeContents(e.previousElementSibling);const o=getSelection();o.removeAllRanges(),o.addRange(s),t.textContent="Text selected. Use your device’s Copy command.",r("Selected",t.textContent,!1)}a=setTimeout(()=>r("Copy",n,!1),1800)})});P();location.hash&&U(location.hash,"auto");d=h.matches?A():Math.max(0,A()-60);W();E();I();z=!0;})();
+const root = document.documentElement;
+const $ = selector => document.querySelector(selector);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const wide = matchMedia('(min-width:1000px)');
+const smooth = () => calm.matches ? 'auto' : 'smooth';
+
+// Night colours are remembered.
+const theme = $('#theme');
+function setDark(dark) {
+  root.classList.toggle('dark', dark);
+  theme.setAttribute('aria-pressed', String(dark));
+}
+setDark(root.classList.contains('dark'));
+theme.hidden = false;
+theme.addEventListener('click', event => {
+  const dark = !root.classList.contains('dark');
+  // The new colours spread out from the button. Keyboard presses change them at once.
+  if (event.detail && !calm.matches && document.startViewTransition) {
+    const { clientX: x, clientY: y } = event;
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => setDark(dark)).ready.then(() => root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: 'cubic-bezier(.77,0,.175,1)', pseudoElement: '::view-transition-new(root)' },
+    )).catch(() => {});
+  } else setDark(dark);
+  try { localStorage.setItem('rp-theme', dark ? 'dark' : 'light'); } catch {}
+});
+
+// The bus rides the route as far as the reader has come. It faces the way the reader moves.
+const entries = $('.entries');
+const line = $('.line');
+const passed = line.querySelector('i');
+const bus = line.querySelector('svg');
+const stops = [...entries.querySelectorAll('article')];
+const links = [...document.querySelectorAll('.bar nav a')];
+let current, started = false, celebrated = false, grip = null, stretch = 1, size = 1, lastPace = 0;
+let top0 = 0, length = 0, places = [], at = 0, frame = 0, lastTime = 0;
+line.hidden = false;
+root.classList.add('routed');
+
+const range = () => Math.max(0, root.scrollHeight - innerHeight);
+// On a phone the panel is above the route, so the ride starts when the first stop comes into view.
+const from = () => Math.min(range(), Math.max(0, top0 - innerHeight * .4));
+const along = () => {
+  const rest = range() - from();
+  return rest > 0 ? Math.max(0, Math.min(1, (scrollY - from()) / rest)) * length : 0;
+};
+function measure() {
+  const base = entries.getBoundingClientRect().top + scrollY;
+  const centres = stops.map(stop => stop.getBoundingClientRect().top + scrollY + 14);
+  top0 = centres[0];
+  length = centres.at(-1) - top0;
+  places = centres.map(y => y - top0);
+  line.style.top = top0 - base + 'px';
+  line.style.height = length + 'px';
+  placeMarker();
+}
+function draw() {
+  // The translate property applies before the turn, so a turned bus still moves down the page.
+  bus.style.translate = `0 ${at.toFixed(1)}px`;
+  passed.style.transform = `scaleY(${length ? at / length : 0})`;
+  let near = 0;
+  stops.forEach((stop, i) => {
+    const reached = at >= places[i] - 6;
+    if (reached !== stop.classList.contains('passed')) {
+      stop.classList.toggle('passed', reached);
+      if (reached && started) arrive(stop);
+    }
+    if (reached) near = i;
+  });
+  const intro = scrollY < from();
+  const contact = location.hash === '#contact' && (intro || scrollY < 1)
+    && $('#contact').getBoundingClientRect().bottom > bar.offsetHeight;
+  const section = contact ? 'contact' : intro ? 'skills' : stops[near].closest('section').id;
+  if (section !== current) {
+    current = section;
+    links.forEach(a => a.hash === '#' + section ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    placeMarker();
+  }
+  if (started && !celebrated && length && at > length - 1) {
+    celebrated = true;
+    [...stops].reverse().forEach((stop, i) => pulse(stop, i * 55));
+  }
+}
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 1 / 30), gap = along() - at;
+  lastTime = now;
+  at = Math.abs(gap) < .4 ? along() : at + gap * (1 - Math.exp(-dt * 13));
+  if (Math.abs(gap) > 3) bus.classList.toggle('back', gap < 0);
+  // The bus stretches with speed, brakes as it slows and grows a little while it is held.
+  const pace = Math.min(Math.abs(gap) / 260, 1), held = grip ? 1.18 : 1;
+  stretch += ((1 + pace * .2) - stretch) * Math.min(1, dt * 14);
+  size += (held - size) * Math.min(1, dt * 18);
+  bus.style.scale = `${(size * (2 - stretch)).toFixed(3)} ${(size * stretch).toFixed(3)}`;
+  bus.classList.toggle('braking', pace > .01 && pace < lastPace);
+  lastPace = pace;
+  draw();
+  const still = at === along() && Math.abs(stretch - 1) < .004 && Math.abs(size - held) < .004;
+  frame = still ? 0 : requestAnimationFrame(tick);
+}
+function follow() {
+  if (calm.matches) { at = along(); draw(); return; }
+  if (!frame) { lastTime = performance.now(); frame = requestAnimationFrame(tick); }
+}
+addEventListener('scroll', follow, { passive: true });
+new ResizeObserver(() => { measure(); follow(); }).observe(entries);
+addEventListener('resize', () => { measure(); follow(); });
+
+// Links drive the bus to the first stop of a section.
+function drive(section, behavior = smooth()) {
+  const place = places[stops.findIndex(stop => section.contains(stop))];
+  scrollTo({ top: from() + place / length * (range() - from()), behavior });
+}
+function visit(hash, behavior) {
+  const target = hash.length > 1 && document.getElementById(hash.slice(1));
+  if (!target) return false;
+  const section = target.closest('.entries section');
+  if (section) drive(target.matches('article') ? target : section, behavior);
+  else scrollTo({ top: target.id !== 'about' && !wide.matches ? Math.max(0, target.getBoundingClientRect().top + scrollY - 80) : 0, behavior });
+  // Contact and skills can already be in view, so they step forward to answer the press.
+  if (started && behavior === 'smooth' && target.matches('.panel h2')) {
+    const parts = target.id === 'contact' ? [target, ...document.querySelectorAll('.reach')] : [target, ...document.querySelectorAll('.panel dl > div')];
+    parts.forEach((part, i) => move(part, [{ transform: 'none' }, { transform: 'translateX(14px)', offset: .35 }, { transform: 'none' }], 460, { delay: i * 50 }));
+  }
+  const heading = target.matches('h1,h2') ? target : target.querySelector('h1,h2,h3');
+  if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  return true;
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !visit(link.hash, event.detail ? smooth() : 'auto')) return;
+  event.preventDefault();
+  history.replaceState(null, '', link.hash);
+  follow();
+});
+addEventListener('hashchange', () => visit(location.hash, 'auto'));
+
+// Dragging the bus moves through the page.
+bus.addEventListener('pointerdown', event => {
+  const start = top0 - from(), end = top0 + length - range();
+  if (event.button || end - start < 40) return;
+  event.preventDefault();
+  bus.setPointerCapture(event.pointerId);
+  grip = { id: event.pointerId, start, span: end - start, offset: event.clientY - (top0 + at - scrollY) };
+  follow();
+});
+bus.addEventListener('pointermove', event => {
+  if (grip?.id !== event.pointerId) return;
+  const part = Math.max(0, Math.min(1, (event.clientY - grip.offset - grip.start) / grip.span));
+  scrollTo(0, from() + part * (range() - from()));
+});
+for (const end of ['pointerup', 'pointercancel']) bus.addEventListener(end, () => { grip = null; follow(); });
+
+// Pressing a skill marks the projects that use it.
+const found = $('.found');
+const hint = 'Press an underlined skill to see where it was used. Drag the bus to move through the page.';
+found.textContent = hint;
+const buttons = [...document.querySelectorAll('[data-skill]')].map(el => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = el.textContent;
+  button.setAttribute('aria-pressed', 'false');
+  el.replaceWith(button);
+  return button;
+});
+let flight = 0;
+buttons.forEach(button => button.addEventListener('click', event => {
+  const on = button.getAttribute('aria-pressed') !== 'true', name = button.textContent;
+  buttons.forEach(other => other.setAttribute('aria-pressed', String(on && other === button)));
+  const used = [...document.querySelectorAll('.tech')].filter(tech => {
+    tech.classList.remove('used');
+    return on && tech.textContent === name;
+  });
+  const turn = ++flight;
+  document.querySelectorAll('.fly').forEach(chip => chip.remove());
+  used.forEach((tech, i) => {
+    if (event.detail && !calm.matches) fly(button, tech, i * 90, () => turn === flight);
+    else tech.classList.add('used');
+  });
+  found.textContent = on ? `${name} is used in ${used.map(tech => tech.closest('article').querySelector('h3').textContent).join(' and ')}.` : hint;
+  move(found, [{ opacity: 0, transform: 'translateY(8px)' }, {}], 240);
+  if (!used.length) return;
+  const box = used[0].getBoundingClientRect();
+  if (wide.matches && (box.top < 60 || box.bottom > innerHeight)) drive(used[0].closest('article'));
+}));
+
+// A chip carries the skill to the project that uses it. It follows the project while the page scrolls.
+function fly(button, tech, delay, wanted) {
+  const start = button.getBoundingClientRect(), chip = document.createElement('span');
+  chip.className = 'fly';
+  chip.textContent = button.textContent;
+  chip.setAttribute('aria-hidden', 'true');
+  document.body.append(chip);
+  const begin = performance.now() + delay;
+  requestAnimationFrame(function step(now) {
+    if (!wanted()) return chip.remove();
+    const t = Math.max(0, Math.min(1, (now - begin) / 640)), end = tech.getBoundingClientRect();
+    const eased = 1 - (1 - t) ** 3;
+    const x = start.left + (end.left - start.left) * eased;
+    const y = start.top + (end.top - start.top) * eased - Math.sin(Math.PI * eased) * 46;
+    chip.style.transform = `translate(${x}px,${y}px)`;
+    if (t < 1) return requestAnimationFrame(step);
+    chip.remove();
+    tech.classList.add('used');
+    move(tech, [{ transform: 'scale(1.18)' }, {}], 280);
+  });
+}
+
+// Everything below adds motion to content that is already on the page. Without it nothing is hidden.
+const ease = 'cubic-bezier(.23,1,.32,1)';
+function move(el, frames, duration, options) {
+  if (!calm.matches) return el.animate(frames, { duration, easing: ease, fill: 'backwards', ...options });
+}
+
+// The line under the bar slides to the current section.
+const bar = $('.bar');
+const marker = document.createElement('i');
+marker.className = 'marker';
+bar.append(marker);
+function placeMarker() {
+  const link = links.find(a => a.hasAttribute('aria-current'));
+  const box = link?.getBoundingClientRect();
+  marker.style.opacity = box?.width ? 1 : 0;
+  if (box?.width) marker.style.transform = `translateX(${box.left - bar.getBoundingClientRect().left}px) scaleX(${box.width / 100})`;
+}
+
+// The bus reaches a stop: the stop rings, the title steps forward and the bullets hop in turn.
+function pulse(stop, delay = 0) {
+  move(stop, [{ transform: 'none' }, { transform: 'scale(1.6)', offset: .35 }, { transform: 'none' }], 420, { delay, pseudoElement: '::before' });
+}
+function arrive(stop) {
+  pulse(stop);
+  move(stop.querySelector('h3') ?? stop.querySelector('dt'), [{ transform: 'none' }, { transform: 'translateX(8px)', offset: .35 }, { transform: 'none' }], 420);
+  stop.querySelectorAll('li').forEach((li, i) => move(li, [{ transform: 'none' }, { transform: 'translateY(-6px) rotate(90deg)', offset: .4 }, { transform: 'rotate(90deg)' }], 380, { delay: 60 + i * 70, pseudoElement: '::before' }));
+}
+
+// Letters of the name can be played with.
+const name = $('#name');
+name.setAttribute('aria-label', name.textContent);
+name.replaceChildren(...name.textContent.split(' ').flatMap((word, i) => {
+  const box = document.createElement('span');
+  box.className = 'word';
+  box.setAttribute('aria-hidden', 'true');
+  box.append(...[...word].map(letter => Object.assign(document.createElement('span'), { textContent: letter })));
+  return i ? [' ', box] : [box];
+}));
+const letters = [...name.querySelectorAll('.word span')];
+const hop = (letter, delay = 0) => move(letter, [{ transform: 'none', easing: ease }, { transform: 'translateY(-.16em) rotate(-5deg)', offset: .35, easing: 'cubic-bezier(.77,0,.175,1)' }, { transform: 'none' }], 460, { delay });
+name.addEventListener('pointerover', event => {
+  if (event.pointerType === 'mouse' && letters.includes(event.target)) hop(event.target);
+});
+name.addEventListener('click', () => letters.forEach((letter, i) => hop(letter, i * 35)));
+
+// Entrances wait, paused, until their part of the page comes into view.
+let waiting = [];
+function enter(host, parts) {
+  const motions = parts.flatMap(([el, frames, duration, options]) => el ? [move(el, frames, duration, options)] : []);
+  motions.forEach(motion => motion.pause());
+  waiting.push({ host, motions });
+}
+const fromLeft = [{ opacity: 0, transform: 'translateX(-28px)' }, {}];
+const rise = [{ opacity: 0, transform: 'translateY(16px)' }, {}];
+const pop = [{ transform: 'scale(0)' }, {}];
+// Splits text only while it moves, so screen readers and copying get the plain text back.
+function pieces(el, separator, step, delay, frames = rise) {
+  const text = el.textContent;
+  const spans = text.split(separator).map(part => Object.assign(document.createElement('span'), { className: 'piece', textContent: part }));
+  el.replaceChildren(...spans.flatMap((span, i) => i && separator ? [separator, span] : [span]));
+  const parts = spans.map((span, i) => [span, frames, 380, { delay: delay + i * step }]);
+  return [parts, () => el.replaceChildren(text)];
+}
+function lookIn(all = false) {
+  const atEnd = scrollY >= range() - 2, limit = innerHeight * .93;
+  waiting = waiting.filter(({ host, motions }) => {
+    const box = host.getBoundingClientRect();
+    if (!all && !atEnd && box.top > limit) return true;
+    motions.forEach(motion => all || box.bottom < 0 ? motion.finish() : motion.play());
+    return false;
+  });
+}
+function prepare() {
+  // The name drives in with its last letter in front, like the bus.
+  enter(name, letters.map((letter, i) => [letter, [{ opacity: 0, transform: 'translateX(-1.1em)' }, {}], 700, { delay: (letters.length - 1 - i) * 32 }]));
+  enter(bar, [...bar.querySelectorAll('a')].map((a, i) => [a, [{ opacity: 0, transform: 'translateY(-100%)' }, {}], 380, { delay: i * 35 }]));
+  const summary = $('.summary'), [words, whole] = pieces(summary, ' ', 11, 180);
+  enter(summary, words);
+  waiting.at(-1).motions.at(-1).finished.then(whole, () => {});
+  [$('#contact'), ...document.querySelectorAll('.reach')].forEach((el, i) => enter(el, [[el, fromLeft, 420, { delay: 200 + i * 60 }]]));
+  enter($('#skills'), [[$('#skills'), fromLeft, 420, { delay: 260 }]]);
+  [...document.querySelectorAll('.panel dl > div')].forEach((row, i) => enter(row, [
+    [row.querySelector('dt'), fromLeft, 420, { delay: 320 + i * 70 }], [row.querySelector('dd'), rise, 420, { delay: 370 + i * 70 }],
+  ]));
+  enter(found, [[found, rise, 420, { delay: 560 }]]);
+  enter($('.links'), [...$('.links').children].map((el, i) => [el, rise, 420, { delay: 620 + i * 60 }]));
+  enter(entries, [[line, [{ transform: 'scaleY(0)' }, {}], 900, { delay: 200, pseudoElement: '::before' }], [bus, [{ opacity: 0 }, {}], 200, { delay: 200 }]]);
+  entries.querySelectorAll('h2').forEach(h2 => enter(h2, [[h2, [
+    { clipPath: 'inset(0 0 100% 0)', transform: 'translateY(60%)' }, { clipPath: 'inset(-10% -10% -30% -10%)', transform: 'none' },
+  ], 560]]));
+  stops.forEach(stop => {
+    enter(stop, [
+      [stop, pop, 360, { pseudoElement: '::before' }],
+      [stop.querySelector('h3'), fromLeft, 460, { delay: 40 }],
+      [stop.querySelector('.place'), fromLeft, 460, { delay: 90 }],
+    ]);
+    const when = stop.querySelector('.when');
+    if (when) {
+      const [digits, plain] = pieces(when, '', 16, 120, [{ opacity: 0, transform: 'translateY(-90%)' }, {}]);
+      enter(when, digits);
+      waiting.at(-1).motions.at(-1).finished.then(plain, () => {});
+    }
+    stop.querySelectorAll('p:not(.place,.when)').forEach(p => enter(p, [[p, rise, 420, { delay: 130 }]]));
+    stop.querySelectorAll('li').forEach((li, i) => enter(li, [
+      [li, fromLeft, 420, { delay: 130 + i * 60 }], [li, pop, 320, { delay: 240 + i * 60, pseudoElement: '::before' }],
+    ]));
+    stop.querySelectorAll('dl > div').forEach((row, i) => enter(row, [
+      [row.querySelector('dt'), fromLeft, 420, { delay: i % 2 * 70 }], [row.querySelector('dd'), rise, 420, { delay: 60 + i % 2 * 70 }],
+    ]));
+  });
+}
+addEventListener('scroll', () => lookIn(), { passive: true });
+addEventListener('resize', () => lookIn());
+addEventListener('beforeprint', () => lookIn(true));
+calm.addEventListener('change', () => { if (calm.matches) { lookIn(true); bus.style.scale = ''; } });
+document.fonts.ready.then(() => { measure(); follow(); });
+
+if (!calm.matches) prepare();
+// If the clipboard is unavailable, select the text for manual copying.
+document.querySelectorAll('.copy').forEach(button => {
+  const status = $('#copy-status');
+  const label = button.getAttribute('aria-label');
+  let timer;
+  const say = (text, name, done) => {
+    button.textContent = text;
+    button.setAttribute('aria-label', name);
+    button.classList.toggle('done', done);
+  };
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      status.textContent = label.replace('Copy', 'Copied') + '.';
+      say('Copied', status.textContent, true);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(button.previousElementSibling);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Text selected. Use your device’s Copy command.';
+      say('Selected', status.textContent, false);
+    }
+    timer = setTimeout(() => say('Copy', label, false), 1800);
+  });
+});
+
+measure();
+if (location.hash) visit(location.hash, 'auto');
+at = calm.matches ? along() : Math.max(0, along() - 60);
+draw();
+follow();
+lookIn();
+started = true;

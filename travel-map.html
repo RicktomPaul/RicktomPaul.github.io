@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canada Travel Map: case study by Ricktom Paul</title>
+  <meta name="description" content="How the Canada Travel Map works as a static site with optional accounts: architecture, trade-offs, security and testing.">
+  <meta name="theme-color" content="#070807">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://ricktompaul.github.io/travel-map.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ricktompaul.github.io/travel-map.html">
+  <meta property="og:title" content="Canada Travel Map: case study by Ricktom Paul">
+  <meta property="og:description" content="How the Canada Travel Map works as a static site with optional accounts: architecture, trade-offs, security and testing.">
+  <meta property="og:image" content="https://ricktompaul.github.io/assets/preview-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ricktom Paul, computer science student at the University of Manitoba">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/alumnisans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="look.css">
+  <link rel="stylesheet" href="case.css">
+  <script src="home.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="name" href="index.html">Ricktom Paul</a>
+    <nav aria-label="Main">
+      <a class="keep" href="index.html#work">Work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#experience">Experience</a>
+      <a class="keep" href="index.html#contact">Contact</a>
+    </nav>
+    <a class="button" href="assets/Ricktom-Paul-Technical-Resume.pdf" download aria-label="Resume, download PDF">Resume</a>
+  </header>
+  <main id="main">
+    <div class="case-head">
+      <h1 style="view-transition-name:map">Canada Travel Map</h1>
+      <div>
+        <p class="lead">Mark the regions you have visited, read a guide for each one and plan the next trip. It works with or without an account.</p>
+        <div class="actions"><a class="button" href="https://ricktompaul.github.io/canada-travel/">Open the live map</a></div>
+      </div>
+    </div>
+    <dl class="facts-line">
+      <div><dt>Built with</dt><dd>React, JavaScript, D3, CSS, Supabase, Vite</dd></div>
+      <div><dt>When</dt><dd>2026</dd></div>
+      <div><dt>Status</dt><dd>Live. Source code is private.</dd></div>
+    </dl>
+    <figure class="case-shot">
+      <img class="spill" src="assets/work/canada-map-640.webp" width="640" height="427" alt="" aria-hidden="true">
+      <img src="assets/work/canada-map.webp" srcset="assets/work/canada-map-640.webp 640w, assets/work/canada-map.webp 1200w, assets/work/canada-map-2000.webp 2000w" sizes="96vw" width="1200" height="800" alt="Canada Travel Map: British Columbia, Alberta and Manitoba filled in, 71 of 293 regions visited" decoding="async">
+      <figcaption>The public site with three provinces marked as an example.</figcaption>
+    </figure>
+    <div class="system board">
+      <h2>How it fits together</h2>
+      <p class="say">Switch a part off to see what the site does without it.</p>
+      <div class="flow arrive">
+        <div class="feeds">
+          <div class="feed">
+            <div>
+              <button class="switch" type="button" aria-pressed="true" disabled><span class="knob" aria-hidden="true"></span><span>Account server</span></button>
+              <p class="state"><span class="with"><b>On: </b>Your regions, checklists and map settings follow you to every device.</span> <span class="without"><b>Off: </b>Everything still works. Progress stays in the browser you are using.</span></p>
+            </div>
+            <div class="tube fed" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="feed">
+            <div>
+              <button class="switch" type="button" aria-pressed="true" disabled><span class="knob" aria-hidden="true"></span><span>Page script</span></button>
+              <p class="state"><span class="with"><b>On: </b>React runs the map, the guides and the trip planner.</span> <span class="without"><b>Off: </b>Each guide page still carries its text as plain HTML, which search engines can read.</span></p>
+            </div>
+            <div class="tube fed" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="feed">
+            <div>
+              <p class="plain">Map and guide data</p>
+              <p class="state">Boundaries, guides, photo credits and price ranges are built into the site.</p>
+            </div>
+            <div class="tube" aria-hidden="true"><i></i></div>
+          </div>
+        </div>
+        <div class="core">
+          <h3>GitHub Actions build</h3>
+          <ul>
+              <li>Lint, tests and a dependency audit must pass</li>
+              <li>The first download has a size budget</li>
+              <li>One HTML page is written for each of the 293 regions</li>
+          </ul>
+        </div>
+        <div class="tube" aria-hidden="true"><i></i></div>
+        <div class="goes">
+          <h3>GitHub Pages</h3>
+          <ul>
+              <li>Only the built files are public</li>
+              <li>No server to run or pay for</li>
+              <li>The trip PDF and the poster are drawn on the visitor’s device</li>
+          </ul>
+        </div>
+      </div>
+      <p class="said sr-only" role="status"></p>
+    </div>
+    <div class="reading">
+    <section class="study">
+      <h2>The problem</h2>
+      <div class="text">
+<p>Travel trackers count countries or provinces. In a country this size, a province says little about where you have been. Census divisions are small enough to be interesting and are official open data.</p>
+        <p>The hard part was fitting 293 regions, their guides and a trip planner into a site that opens fast on a phone.</p>
+      </div>
+    </section>
+    <section class="study">
+      <h2>Decisions and trade-offs</h2>
+      <div class="text">
+<h3>Load the heavy parts later</h3>
+        <p>The main script had grown to 1,545 KB. I split the guides, the PDF writer and the account code so they load when needed. The main script fell to 282 KB, and the build now fails above 500 KB.</p>
+        <h3>Real addresses on a static host</h3>
+        <p>GitHub Pages cannot rewrite addresses. The build writes a page for every route instead. The alternative was server rendering, which would have needed a server.</p>
+        <h3>Accounts are optional</h3>
+        <p>The site must be useful before anyone signs up, so the browser is the first place progress is saved. The cost is two storage paths to test.</p>
+        <figure><img src="assets/work/canada-guide.webp" srcset="assets/work/canada-guide-640.webp 640w, assets/work/canada-guide.webp 1200w, assets/work/canada-guide-2000.webp 2000w" sizes="(max-width:1000px) 92vw, 60vw" width="1200" height="560" alt="The guide for Banff and Canmore: photos of Lake Louise and Moraine Lake, the best months to visit and a checklist" loading="lazy" decoding="async"><figcaption>Part of the guide for Banff and Canmore. Photos: Gorgo, public domain, credited on the page.</figcaption></figure>
+      </div>
+    </section>
+    <section class="study">
+      <h2>Security and privacy</h2>
+      <div class="text">
+<ul>
+          <li>Row-level security in PostgreSQL: each signed-in person can read and write only their own rows and photos.</li>
+          <li>Signed-out visitors have no direct access to the tables. Spending averages appear only once a region has five or more reports.</li>
+          <li>Sign-in uses a username and password, so the site never asks for an email address.</li>
+          <li>Guide text is escaped when pages are built, and a content security policy limits what a page can load.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="study">
+      <h2>Testing and deployment</h2>
+      <div class="text">
+<p>The suite has 543 tests. Every push runs them with a linter, a dependency audit and the size budget. If everything passes, GitHub Actions builds the site and publishes only the built files to a public repository.</p>
+        <p>A weekly job checks the guides’ outside links.</p>
+      </div>
+    </section>
+    <section class="study">
+      <h2>What is still open</h2>
+      <div class="text">
+<p>Trip prices are researched ranges, not live fares. A small service for recent flight prices is written but not switched on. An unknown address shows the home page instead of a clear “not found” message.</p>
+      </div>
+    </section>
+    </div>
+    <div class="next">
+      <h2>Next: Shop Ledger</h2>
+      <div class="actions"><a class="button" href="shop-ledger.html">Read the case study</a><a class="button calm" href="index.html#work">All projects</a></div>
+    </div>
+  </main>
+  <footer class="end">
+    <a href="mailto:paulricktom@gmail.com">paulricktom@gmail.com</a>
+    <a href="assets/Ricktom-Paul-Technical-Resume.pdf" download>Resume (PDF)</a>
+    <a href="https://github.com/RicktomPaul" rel="me">GitHub</a>
+  </footer>
+</body>
+</html>
