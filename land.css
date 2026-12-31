@@ -1,47 +1,63 @@
 /* The first screen: a person, a sky, and a landscape that finds its own paths. */
-.land { position:relative; height:100vh; height:100svh; min-height:540px; overflow:hidden; background:linear-gradient(#060c16,#10263a 21%,#223c55 30%,#466782 38%,#466782 46%,#0e1822 46.1%,#060b12); touch-action:pan-y; }
+.land { position:relative; height:100vh; height:100svh; min-height:540px; overflow:hidden; background:linear-gradient(#0a1c38,#17375a 20%,#33597d 36%,#5b7c98 48%); touch-action:pan-y; }
 .land canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 500ms ease; } .drawn .land canvas { opacity:1; }
-/* Until the landscape is drawn, or if it never is: a still ridge under the same sky. */
-.land::before { content:''; position:absolute; inset:41% 0 0; background:linear-gradient(#1b2a38,#0d1722 22%,#060a10); clip-path:polygon(0 5%,5% 2%,9% 5%,14% 1%,19% 5%,26% 3%,33% 6%,41% 2%,47% 5%,51% 1%,57% 5%,66% 2%,72% 0,77% 3%,84% 0,91% 4%,96% 2%,100% 5%,100% 100%,0 100%); }
+/* Until the landscape is drawn, or if it never is: the same mountains as four still ridges, far to near.
+   Each ridge enters when a part of the work is ready (classes s2 to s4, set by land.js). If the script is slow or missing, they all enter by themselves. */
+.ridges svg { position:absolute; top:0; left:50%; height:100%; aspect-ratio:2.4; translate:-50% 0; overflow:visible; } .ridges .upright { display:none; aspect-ratio:.8; }
+@media (orientation:portrait) { .ridges .across { display:none; } .ridges .upright { display:block; } }
+.ridges path { stroke:#d3e2ef; stroke-width:2; stroke-opacity:.5; vector-effect:non-scaling-stroke; opacity:0; animation:form 700ms var(--out) forwards; }
+.ridges .r1 { fill:#5f7d9a; } .ridges .r2 { fill:#3f5c78; animation-delay:1.9s; } .ridges .r3 { fill:#263f58; animation-delay:2.2s; } .ridges .r4 { fill:#12233a; stroke-opacity:.3; animation-delay:2.5s; }
+.s2 .r2,.s3 .r3,.s4 .r4,:root:not(.live) .ridges path { animation:enter 460ms var(--out) forwards; }
+@keyframes form { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:none; } }
+@keyframes enter { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:none; } }
+.drawn .ridges { visibility:hidden; transition:visibility 0s 700ms; } .drawn:not(.arrive,.landed) .ridges { display:none; }
+.still .ridges path { opacity:1; animation:none; }
+@media (prefers-reduced-motion:reduce) { .ridges path { opacity:1; } }
 .wait { display:none; }
-.live:not(.drawn,.still) .wait { display:block; position:absolute; left:var(--edge); bottom:clamp(14px,3svh,30px); min-height:44px; line-height:44px; font-size:17px; color:#dce6ef; opacity:0; animation:wait 2.4s 1.4s ease-in-out 8; }
+.live:not(.drawn,.still) .wait { display:block; position:absolute; left:var(--edge); bottom:clamp(14px,3svh,30px); min-height:44px; line-height:44px; font-size:17px; color:#dce6ef; opacity:0; animation:wait 2.4s 1.7s ease-in-out 8; }
 @keyframes wait { 0%,100% { opacity:0; } 50% { opacity:.85; } }
-@media (prefers-reduced-motion:reduce) { .land canvas { transition:none; } .live:not(.drawn,.still) .wait { animation:safe 1ms 1.4s 1 forwards; } }
+@media (prefers-reduced-motion:reduce) { .land canvas { transition:none; } .live:not(.drawn,.still) .wait { animation:safe 1ms 1.7s 1 forwards; } }
 .me { position:absolute; z-index:2; left:var(--edge); top:clamp(84px,14svh,150px); max-width:min(90vw,620px); pointer-events:none; } .me a { pointer-events:auto; }
 .me h1 { font:560 clamp(64px,6.2vw,104px)/.94 Albert,sans-serif; letter-spacing:-.045em; text-transform:none; margin-left:-.05em; white-space:nowrap; position:relative; }
-.me p { margin-top:20px; max-width:23em; font-size:clamp(18px,1.5vw,23px); line-height:1.4; color:#dce6ef; }
+.me p { margin-top:20px; max-width:23em; font-size:clamp(18px,1.5vw,23px); line-height:1.4; color:#f6f9fc; }
 .me .button { margin-top:26px; background:#f5bd55; color:#0a1018; }
 .beacon { position:absolute; z-index:1; left:-32px; top:-32px; width:64px; height:64px; padding:0; border-radius:50%; background:none; cursor:grab; touch-action:none; } .beacon:active { cursor:grabbing; }
 .beacon:focus-visible { outline:3px solid #fff; outline-offset:-8px; }
 .tools { position:absolute; z-index:2; right:var(--edge); left:var(--edge); bottom:clamp(14px,3svh,30px); display:flex; align-items:center; gap:10px; pointer-events:none; } .tools p { margin-right:auto; font-size:17px; color:#dce6ef; }
 .tools button { pointer-events:auto; min-height:44px; padding:0 16px; background:#1c2e40; font-weight:600; font-size:16px; white-space:nowrap; transition:transform 160ms var(--out),background-color 160ms ease; } .tools button:active,.me .button:active { transform:scale(.97); }
 /* The way down: a plain link that leaves once the visitor scrolls. The arrow nods three times, then rests. */
-.cue { position:absolute; z-index:2; left:50%; bottom:clamp(14px,3svh,30px); translate:-50% 0; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 10px; font-weight:600; font-size:17px; color:#f1f5f9; text-decoration:none; white-space:nowrap; transition:opacity 180ms ease,visibility 180ms; }
+.cue { position:absolute; z-index:2; left:50%; bottom:clamp(14px,3svh,30px); translate:-50% 0; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; font-weight:600; font-size:17px; color:#f1f5f9; text-decoration:none; white-space:nowrap; transition:opacity 180ms ease,visibility 180ms; }
 .cue svg { animation:nod 1.5s 2.2s ease-in-out 3; } .cue.gone { opacity:0; visibility:hidden; }
 @keyframes nod { 50% { transform:translateY(6px); } }
 @media (prefers-reduced-motion:reduce) { .cue { transition:none; } .cue svg { animation:none; } }
 @media (hover:hover) and (pointer:fine) { .cue:hover { text-decoration:underline; } .tools button:hover { background:#274058; } .me .button:hover { background:#ffd07a; } }
-@media (max-width:640px) { .me { top:78px; } .me h1 { font-size:clamp(44px,14vw,76px); } .me p { margin-top:14px; } .me .button { margin-top:18px; } .tools { flex-wrap:wrap; } .tools p { flex:1 0 100%; font-size:15px; } .tools button { padding:0 12px; font-size:15px; } }
-.tools p,.cue { text-shadow:0 0 3px #04080e,0 0 10px #04080e; }
+@media (max-width:640px) { .me { top:78px; } .me h1 { font-size:clamp(44px,14vw,76px); } .me p { margin-top:14px; } .me .button { margin-top:18px; } .tools { flex-wrap:wrap; } .tools p { flex:0 0 auto; margin-right:40%; font-size:15px; } .tools button { padding:0 12px; font-size:15px; } }
+/* Snow and bright code pass under these two, so they stand on the same plain ground as the buttons. */
+.tools p,.cue { background:#1c2e40; } .tools p { padding:10px 14px; line-height:24px; }
 /* On narrow screens the cue takes the last row and the controls sit above it. */
 @media (max-width:900px) and (min-height:481px) { .cue { bottom:10px; font-size:16px; } .tools { bottom:62px; } }
 @media (max-height:480px) { .land { min-height:320px; } .me { top:56px; } .me p { margin-top:10px; font-size:16px; } .me .button { margin-top:12px; min-height:44px; } .tools p { display:none; } .tools { left:auto; } }
 
-/* The arrival. Words stay unseen until light and code have built the name; then they enter in reading order.
-   The words never wait for a slow network: if the arrival has not begun after 1.4 seconds, "safe" shows them. */
+/* Before the arrival the still ridges are only faint lines at night, so they lead into the dark field of values. */
+.ridges path { transition:fill 400ms ease; } .arrive .land { background:#04080f; } .arrive .ridges path { fill:#060c15; stroke-opacity:.28; } .arrive .ridges svg { -webkit-mask:linear-gradient(90deg,transparent 21%,#000 36%,#000 60%,transparent 75%); mask:linear-gradient(90deg,transparent 21%,#000 36%,#000 60%,transparent 75%); }
+
+/* The arrival. Words stay unseen until the height values have built the name; then they enter in reading order.
+   The words never wait for a slow network: if the arrival has not begun after 1.7 seconds, "safe" shows them. */
 .pass { display:none; }
-.arrive .me h1,.arrive .me p,.arrive .me .button,.arrive .top a,.arrive .cue,.arrive .tools { opacity:0; pointer-events:none; animation:safe 1ms 1.4s forwards; } .ready.arrive :is(.me h1,.me p,.me .button,.top a,.cue,.tools) { animation-delay:6s; } .arrive .tools button { pointer-events:none; }
+.arrive .me h1,.arrive .me p,.arrive .me .button,.arrive .top a,.arrive .cue,.arrive .tools { opacity:0; pointer-events:none; animation:safe 1ms 1.7s forwards; } .ready.arrive :is(.me h1,.me p,.me .button,.top a,.cue,.tools) { animation-delay:6s; } .arrive .tools button { pointer-events:none; }
 .arrive .pass { display:block; position:absolute; z-index:3; right:var(--edge); bottom:clamp(14px,3svh,30px); min-height:44px; padding:0 16px; background:#1c2e40; color:#f1f5f9; font-weight:600; font-size:16px; }
-.arrive:not(.ready) .pass { animation:gone 1ms 1.4s forwards; } @keyframes gone { to { visibility:hidden; } }
+.arrive:not(.ready) .pass { animation:gone 1ms 1.7s forwards; } @keyframes gone { to { visibility:hidden; } }
+/* Firefox would hold a running fade at its current value under the animation above. */
+.arrive .cue { transition:none; }
 @keyframes safe { to { opacity:1; pointer-events:auto; } }
 .landed .me h1 { animation:ignite 260ms var(--out) both; }
-/* The glow is a second copy that only fades, so the browser paints it once. */
-.landed .me h1::after { content:'Ricktom Paul'; content:'Ricktom Paul' / ''; position:absolute; left:0; top:0; color:#ffe0a0; text-shadow:0 0 42px #f7ae35; animation:glow 850ms ease-out both; will-change:opacity; }
+/* A golden copy of the name lies on top. It leaves from the first letter to the last, as if the metal cools. */
+.landed .me h1::after { content:'Ricktom Paul'; content:'Ricktom Paul' / ''; position:absolute; left:0; top:0; padding:.2em .3em .2em 0; margin-top:-.2em; color:#ffd37a; text-shadow:0 0 26px #f7ae35; -webkit-mask:linear-gradient(100deg,transparent 38%,#000 56%) 100% 0/270% 100%; mask:linear-gradient(100deg,transparent 38%,#000 56%) 100% 0/270% 100%; animation:cool 900ms 120ms cubic-bezier(.45,0,.25,1) both; }
 .landed .me .line { display:block; white-space:nowrap; animation:rise 460ms var(--out) both; animation-delay:calc(240ms + var(--n) * 105ms); }
 .landed .me .button { animation:rise 380ms var(--out) 1270ms both; }
 .landed .top a { animation:rise 360ms var(--out) both; animation-delay:calc(700ms + var(--n,0) * 75ms); }
 .top a:nth-child(2) { --n:1; } .top a:nth-child(3) { --n:2; } .top a:nth-child(4) { --n:3; } .top a:nth-child(5) { --n:4; }
 .landed .cue,.landed .tools { animation:rise 360ms var(--out) 1120ms both; }
 @keyframes ignite { from { opacity:0; } }
-@keyframes glow { from { opacity:1; } to { opacity:0; } }
+@keyframes cool { to { -webkit-mask-position:0 0; mask-position:0 0; } }
 @keyframes rise { from { opacity:0; transform:translateY(12px); } }

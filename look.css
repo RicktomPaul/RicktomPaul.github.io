@@ -42,7 +42,7 @@ img { display:block; max-width:100%; height:auto; } ul,ol,dl,dd { padding:0; lis
 
 .live .chapter { display:block; padding:0; min-height:165vh; min-height:165lvh; } .live .open { min-height:130vh; min-height:130lvh; }
 .live .chapter .shot { position:absolute; width:1px; height:1px; opacity:0; }
-.live .chapter .copy { position:sticky; top:0; width:min(35vw,640px); min-height:100vh; min-height:100svh; margin-left:var(--edge); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; opacity:var(--seen,1); pointer-events:none; }
+.live .chapter .copy { position:sticky; top:0; width:min(35vw,640px); min-height:100vh; min-height:100svh; margin-left:var(--edge); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; pointer-events:none; }
 .live .chapter .copy :is(a,button) { pointer-events:auto; }
 .live .flipside .copy { margin-left:auto; margin-right:var(--edge); }
 .live .open .copy { width:auto; margin-right:var(--edge); justify-content:flex-end; padding-bottom:clamp(20px,3.4vh,40px); }
@@ -58,9 +58,6 @@ img { display:block; max-width:100%; height:auto; } ul,ol,dl,dd { padding:0; lis
 .when { font:650 clamp(24px,2.3vw,40px)/1 Alumni,sans-serif; }
 #education .roles { gap:clamp(26px,2.6vw,42px); }
 .able { padding:clamp(80px,9vw,150px) var(--edge); background:var(--room); }
-.able dl { margin-top:clamp(36px,5vw,80px); display:grid; gap:clamp(30px,3.2vw,54px); }
-.able dl div { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:8px 4vw; align-items:baseline; }
-.able dd span { white-space:nowrap; } .able dt { font-weight:650; color:var(--dim); } .able dd { font:700 clamp(34px,4.2vw,76px)/.94 Alumni,sans-serif; letter-spacing:-.01em; text-wrap:balance; }
 .close { padding:clamp(70px,8vw,130px) var(--edge) 34px; background:var(--lamp); color:var(--night); } .close :focus-visible { outline-color:var(--night); }
 .mail { margin-top:clamp(28px,3vw,48px); font:700 clamp(33px,6.2vw,112px)/1 Alumni,sans-serif; letter-spacing:-.01em; } .mail a { display:inline-block; padding:8px 0; text-decoration-thickness:.05em; }
 .reach { margin-top:30px; display:flex; flex-wrap:wrap; gap:4px 34px; font-weight:650; font-size:20px; } .reach a { display:inline-flex; align-items:center; min-height:44px; }
@@ -68,7 +65,7 @@ img { display:block; max-width:100%; height:auto; } ul,ol,dl,dd { padding:0; lis
 @media (prefers-reduced-motion:no-preference) {
   /* The name is readable from the first frame; the light only finishes it. */
   .open h1 span { display:inline-block; animation:lit 2.6s var(--out) both; } @keyframes lit { from { color:#8f9690; } }
-  @supports (animation-timeline:view()) { .roles li > *,.able dd { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; } .roles li > div { animation-range:entry 8% entry 100%; } @keyframes rise { from { transform:translateY(38px); } } }
+  @supports (animation-timeline:view()) { .roles li > * { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; } .roles li > div { animation-range:entry 8% entry 100%; } @keyframes rise { from { transform:translateY(38px); } } }
 }
 @media (prefers-reduced-motion:reduce) { *,::before,::after { animation:none !important; transition-duration:1ms !important; } @view-transition { navigation:none; } }
 
@@ -81,7 +78,7 @@ img { display:block; max-width:100%; height:auto; } ul,ol,dl,dd { padding:0; lis
 }
 @media (max-width:640px) {
   .top { justify-content:space-between; gap:6px; font-size:15px; } .button,.flip { padding:0 13px; font-size:15.5px; }
-  .roles li,.able dl div { grid-template-columns:minmax(0,1fr); } .when { order:0; }
+  .roles li { grid-template-columns:minmax(0,1fr); } .when { order:0; }
 }
 @media (max-width:370px) { .top { font-size:13.5px; } .button,.flip { padding:0 9px; font-size:14px; } .open .copy .role { font-size:19px; } .open .actions { gap:6px; } .open .button,.open .flip { padding:0 7px; font-size:13.4px; } }
 @media (max-height:560px) and (orientation:landscape) { .open h1 { font-size:min(38svh,21vw); } .chapter h2 { font-size:clamp(44px,17svh,90px); } .live .open .copy .actions { margin-top:12px; } }

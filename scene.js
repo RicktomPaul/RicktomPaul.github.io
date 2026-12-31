@@ -94,6 +94,13 @@ function program(vertex, fragment) {
     gl.shaderSource(part, text); gl.compileShader(part); gl.attachShader(made, part)
   }
   gl.linkProgram(made)
+  return made
+}
+// Ask the card if it has finished, one frame at a time. Reading a result too early would freeze the page in the middle of a scroll.
+const turn = () => new Promise(done => requestAnimationFrame(done))
+const parallel = gl?.getExtension('KHR_parallel_shader_compile')
+async function finished(made) {
+  if (parallel) while (!gl.getProgramParameter(made, parallel.COMPLETION_STATUS_KHR)) await turn()
   if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(made))
   const names = {}
   for (let i = gl.getProgramParameter(made, gl.ACTIVE_UNIFORMS); i--;) {
@@ -102,16 +109,34 @@ function program(vertex, fragment) {
   return { made, names }
 }
 
+// A picture goes to the card in strips, one for each frame, and only while the page is at rest.
+let moved = -1e9
+const rest = async () => { do await turn(); while (performance.now() - moved < 140 && performance.now() - moved > 0 && patience()) }
+let patience = () => true
+async function hang(name, strips) {
+  const file = await (await fetch(name)).blob(), plain = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, whole = await createImageBitmap(file, plain), { width, height } = whole
+  const made = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, made)
+  gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(width, height))) + 1, gl.RGBA8, width, height)
+  for (let n = 0; n < strips; n++) {
+    const top = Math.round(height * n / strips), bottom = Math.round(height * (n + 1) / strips), strip = await createImageBitmap(whole, 0, top, width, bottom - top, plain)
+    await rest(); await turn(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, made)
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, top, gl.RGBA, gl.UNSIGNED_BYTE, strip); strip.close()
+  }
+  whole.close(); await rest(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, made); gl.generateMipmap(gl.TEXTURE_2D); settings(gl.CLAMP_TO_EDGE); return made
+}
+
 function texture(source, repeat = gl.CLAMP_TO_EDGE) {
-  const made = gl.createTexture(), sharp = gl.getExtension('EXT_texture_filter_anisotropic')
+  const made = gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D, made)
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source)
-  gl.generateMipmap(gl.TEXTURE_2D)
+  gl.generateMipmap(gl.TEXTURE_2D); settings(repeat); return made
+}
+function settings(repeat) {
+  const sharp = gl.getExtension('EXT_texture_filter_anisotropic')
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat)
   if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 8)
-  return made
 }
 
 // The printable characters, drawn once into a 16 by 6 sheet.
@@ -158,6 +183,7 @@ const MARKS = {
 // On the home page the first screen has the graphics card to itself. The room loads when the arrival ends or the visitor moves on.
 const quiet = () => new Promise(done => {
   if (!document.querySelector('.land') || location.hash || !root.classList.contains('arrive')) return done()
+  addEventListener('scroll', () => { moved = performance.now() }, { passive: true })
   for (const kind of ['arrived', 'scroll']) addEventListener(kind, done, { once: true, passive: true })
   setTimeout(done, 8000)
 })
@@ -165,17 +191,24 @@ const quiet = () => new Promise(done => {
 async function start() {
   root.classList.add('live')
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
-  await quiet()
+  // The shaders, the letters and one hidden first frame are prepared while the loading picture shows. land.js waits for this for a moment,
+  // so the work never lands in the opening or in a scroll.
+  const back = program('#version 300 es\nout vec2 at; void main() { at = vec2(gl_VertexID & 1,' +
+    ' gl_VertexID >> 1) * 2. - 1.; gl_Position = vec4(at, 0, 1); }', ROOM)
+  const front = program(PIECES, PAINT), room = await finished(back), wall = await finished(front)
   const source = await (await fetch('scene.js')).text(), phone = small.matches
   const cols = phone ? 84 : 156, rows = phone ? 42 : 78
-  const room = program('#version 300 es\nout vec2 at; void main() { at = vec2(gl_VertexID & 1,' +
-    ' gl_VertexID >> 1) * 2. - 1.; gl_Position = vec4(at, 0, 1); }', ROOM)
-  const wall = program(PIECES, PAINT), sheet = letters()
+  await rest(); const sheet = letters(); await rest()
   pieces(source, cols, rows, phone ? 1 : 2)
   const pictures = {}
-  const load = async name => {
-    const image = new Image(); image.src = `assets/work/${name}${phone ? '' : '-2000'}.webp`
-    await image.decode(); return pictures[name] = texture(image)
+  const later = []
+  const load = async (name, full) => {
+    // Someone who is already waiting gets the small file. The large one follows when the page is at rest, if the screen can show it.
+    const large = !phone && innerWidth * Math.min(devicePixelRatio, 2) >= 1700, hurry = !patience() && !full
+    if (large && hurry) later.push(name)
+    const old = pictures[name], made = await hang(`assets/work/${name}${large && !hurry ? '-2000' : ''}.webp`, large && !hurry ? 16 : 8)
+    pictures[name] = made; if (old) { if (to === old) to = made; if (from === old) from = made; gl.deleteTexture(old) }
+    return made
   }
   const mark = index => {
     // A narrow window moves the camera back until the whole screen fits.
@@ -183,35 +216,52 @@ async function start() {
     const [turn, tilt, far, x, y] = set[chapters[index].classList.contains('flipside') ? 'left' : 'right']
     if (!tall) return [turn, tilt, far * Math.max(1, 1.5 / shape, shape > 1.9 ? 1.25 : 1), x, y]
     // On a phone the screen takes the space between the menu and the words.
-    const words = chapters[index].querySelector('.copy').firstElementChild.offsetTop
+    const words = places[index].words
     const space = Math.max(innerHeight * .22, words - 76)
     const back = Math.max(far / shape, 2.35 * innerHeight / space)
     return [turn, tilt, back, x, 1 - (60 + space / 2) / innerHeight * 2]
   }
   let now = 0, shown = chapters[0].dataset.shot, from, to, land = 0, swap = 1, code = 0, size = ''
-  let view = [-.5, .02, 2.5, 0, .1], last = 0, busy = 0, slow = 0, ratio = Math.min(devicePixelRatio, 2)
+  let view = [-.5, .02, 2.5, 0, .1], last = 0, busy = 0, slow = 0, fast = 0, half = false, ratio = 1, seen = []
+  // The scene has a pixel budget too: a very large or dense window gets a softer picture, not a slower one.
+  const budget = () => { ratio = Math.min(devicePixelRatio, 2, Math.max(1, Math.sqrt(3e6 / (canvas.clientWidth * canvas.clientHeight || 1)))) }
   const touch = { x: 0, y: 0, px: 0, py: 0, on: 0, now: 0, tiltX: 0, tiltY: 0 }
-  const inView = () => { const { top, bottom } = canvas.getBoundingClientRect(); return bottom > 0 && top < innerHeight * 1.2 }
-  const wake = () => { if (!busy && inView()) { last = performance.now(); busy = requestAnimationFrame(draw) } }
+  const inView = () => scrollY + innerHeight > reel.top + 1 && scrollY < reel.bottom
+  // Just before it comes into view, the scene draws one frame, so the first scroll finds it ready.
+  const nearView = () => scrollY + innerHeight * 1.2 > reel.top && scrollY < reel.bottom
+  const wake = () => { if (!busy && nearView()) { last = performance.now(); busy = requestAnimationFrame(draw) } }
 
+  // Every position on the page is measured once, and again when the page changes size. A scroll then only does sums.
+  let places = [], reel = { top: 0, bottom: 0 }
+  const survey = () => {
+    const at = scrollY, box = document.querySelector('.reel').getBoundingClientRect(); reel = { top: box.top + at, bottom: box.bottom + at }
+    places = chapters.map(chapter => { const { top, height } = chapter.getBoundingClientRect(), copy = chapter.querySelector('.copy'); return { top: top + at, height, words: copy.firstElementChild.offsetTop, copy } })
+    budget()
+  }
   // Which chapter is in front, and how clearly its words show.
   function follow() {
-    const tall = innerHeight; let best = 0
-    chapters.forEach((chapter, i) => {
-      const { top, height } = chapter.getBoundingClientRect(), gone = -top - (height - tall)
+    const tall = innerHeight, at = scrollY; let best = 0
+    places.forEach((place, i) => {
+      const top = place.top - at, { height } = place, gone = -top - (height - tall)
       if (top < tall * .5) best = i
-      const seen = top > 0 ? 1 - top / tall / .4 : i === 0 || gone > 0 ? 1 - Math.max(0, gone) / tall / .3 : 1
-      chapter.style.setProperty('--seen', Math.max(0, Math.min(1, seen)).toFixed(3))
+      const clear = top > 0 ? 1 - top / tall / .4 : i === 0 || gone > 0 ? 1 - Math.max(0, gone) / tall / .3 : 1
+      const next = Math.max(0, Math.min(1, clear)).toFixed(2); if (next !== seen[i]) place.copy.style.opacity = seen[i] = next
     })
     now = best; wake()
   }
 
-  function draw(time) {
-    const step = Math.min(.05, (time - last) / 1000); last = time
-    slow = step > .028 ? slow + 1 : Math.max(0, slow - 1)
-    if (slow > 24 && ratio > 1) { ratio = 1; slow = 0 }
+  const measure = () => {
     const width = canvas.clientWidth * ratio | 0, height = canvas.clientHeight * ratio | 0
     if (size !== width + 'x' + height) { canvas.width = width; canvas.height = height; size = width + 'x' + height }
+    return [width, height]
+  }
+  function draw(time) {
+    // A fast screen gets every frame only while it keeps up. After a run of late frames it gets every second one, which stays even.
+    const gap = time - last; if (half && gap < 10 && gap > 0) { busy = requestAnimationFrame(draw); return }
+    const step = Math.min(.05, gap / 1000); last = time
+    if (gap < 10) fast++; slow = gap > (fast > 20 && !half ? 14 : 24) ? slow + 1 : Math.max(0, slow - .2)
+    if (slow > 8) { slow = 0; if (fast > 20 && !half) half = true; else if (ratio > 1) ratio = Math.max(1, ratio * .8); else if (ratio > .75) ratio *= .85 }
+    const [width, height] = measure()
     const still = calm.matches, want = chapters[now].dataset.shot
     if (still) land = 1; else if (to) land = Math.min(1, land + step / 2.6)
     if (swap < 1) swap = Math.min(1, swap + step / (still ? .3 : 1.5))
@@ -278,8 +328,9 @@ async function start() {
   }
   const leave = () => { touch.on = 0; wake() }
 
-  addEventListener('scroll', follow, { passive: true })
-  addEventListener('resize', follow)
+  addEventListener('scroll', () => { moved = performance.now(); follow() }, { passive: true })
+  addEventListener('resize', () => { survey(); follow() })
+  document.fonts.ready.then(() => { survey(); follow() })
   document.addEventListener('visibilitychange', wake)
   document.querySelector('.reel').addEventListener('pointermove', point)
   document.querySelector('.reel').addEventListener('pointerdown', point)
@@ -291,9 +342,16 @@ async function start() {
     if (event.target.matches(':focus-visible')) chapter.scrollIntoView({ behavior: 'instant' })
   })
 
+  survey(); paint(...measure(), true); gl.flush(); root.dataset.room = 'ready'
+  // The first picture comes in small pieces during the opening, in its small size. The others wait for the end of it.
+  const over = quiet()
+  patience = () => false
+  to = await load(shown); root.dataset.shot = shown
+  await over
+  patience = () => true
   follow()
-  to = await load(shown); root.dataset.shot = shown; wake()
   for (const { dataset } of chapters) if (!pictures[dataset.shot]) { await load(dataset.shot); wake() }
+  for (const name of later) { await load(name, true); wake() }
 }
 
 if (!gl) root.classList.remove('live')
