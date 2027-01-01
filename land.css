@@ -41,6 +41,10 @@
 /* Before the arrival the still ridges are only faint lines at night, so they lead into the dark field of values. */
 .ridges path { transition:fill 400ms ease; } .arrive .land { background:#04080f; } .arrive .ridges path { fill:#060c15; stroke-opacity:.28; } .arrive .ridges svg { -webkit-mask:linear-gradient(90deg,transparent 21%,#000 36%,#000 60%,transparent 75%); mask:linear-gradient(90deg,transparent 21%,#000 36%,#000 60%,transparent 75%); }
 
+/* The Stormwright, a giant made of cloud. The clip has a black background, so "screen" adds only its light to the landscape. land.js puts the tip of the staff on the light. */
+.giant { position:absolute; left:0; top:0; height:auto; max-width:none; pointer-events:none; mix-blend-mode:screen; }
+@media (orientation:portrait) { .giant { -webkit-mask:linear-gradient(transparent,#000 30%); mask:linear-gradient(transparent,#000 30%); } }
+
 /* The arrival. Words stay unseen until the height values have built the name; then they enter in reading order.
    The words never wait for a slow network: if the arrival has not begun after 1.7 seconds, "safe" shows them. */
 .pass { display:none; }
