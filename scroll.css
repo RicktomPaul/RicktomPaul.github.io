@@ -1,0 +1,32 @@
+/* Scrolling drives the drawings. scroll.js sets --p on each moving part, from 0 (just arrived) to 1 (finished).
+   Every rule needs .scrolls, so without the script, or with reduced motion, the finished page shows. */
+@media screen {
+  /* The blue square in the first drawing, the script after the change, widens into the blue section below it. */
+  .scrolls .proof { position:relative; isolation:isolate; background:none; }
+  .scrolls .proof::before { content:''; position:absolute; inset:0; z-index:-1; background:var(--river); clip-path:inset(0 calc((1 - var(--p,1))*var(--right,0%)) 0 calc((1 - var(--p,1))*var(--left,0%))); }
+
+  /* Each pipeline runs from Problem to Result. */
+  .scrolls .record > div { --q:clamp(0,var(--p,1)*4 - var(--n,0),1); } .scrolls .record > div::before { transform:scaleX(var(--q)); transform-origin:left; }
+  .scrolls .record > div::after { scale:clamp(.3,var(--p,1)*12 - var(--n,0)*3 + .3,1); }
+
+  /* One square for each request in a minute, spent in order. */
+  .scrolls .minute i { opacity:clamp(.13,var(--p,1)*104 - var(--n,0),1); }
+
+  /* The program's route is walked first, then the shortest one. */
+  .scrolls .walk path[pathLength] { stroke-dasharray:1 1; } .scrolls .walk .found { stroke-dashoffset:calc(1 - clamp(0,var(--p,1)/.72,1)); } .scrolls .walk .short { stroke-dashoffset:calc(1 - clamp(0,(var(--p,1) - .72)/.28,1)); }
+
+  /* Data runs from the sources to the core, then on to the people who use it. */
+  .scrolls .feed .tube i { scale:clamp(0,var(--p,1)*1.8,1) 1; } .scrolls .flow > .tube i { scale:clamp(0,var(--p,1)*2.25 - 1.25,1) 1; }
+
+  /* Screenshots open from the middle. */
+  .scrolls .shot img,.scrolls .case-shot img,.scrolls .study figure img { clip-path:inset(0 calc((1 - var(--p,1))*16%)); }
+}
+@media screen and (max-width:1000px) { .scrolls .feed .tube i { scale:1 clamp(0,var(--p,1)*1.8,1); } .scrolls .flow > .tube i { scale:1 clamp(0,var(--p,1)*2.25 - 1.25,1); } }
+@media screen and (max-width:640px) { .scrolls .record > div::before { transform:scaleY(var(--q)); transform-origin:top; } }
+
+/* Section headings are written in as they arrive. The unwritten part stays readable. */
+@media screen and (forced-colors:none) {
+  .scrolls .writes { width:fit-content; padding-bottom:.16em; margin-bottom:-.16em; -webkit-text-fill-color:transparent; -webkit-background-clip:text; background-clip:text;
+    background-image:linear-gradient(90deg,currentColor calc(var(--p,1)*112% - 12%),color-mix(in srgb,currentColor 32%,transparent) calc(var(--p,1)*112%)); }
+  .scrolls .writes::selection { -webkit-text-fill-color:currentColor; }
+}

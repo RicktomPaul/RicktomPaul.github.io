@@ -1,0 +1,24 @@
+/* Every page builds itself. build.js draws each [data-build] block as a frame, fills it, and reports in the terminal panel.
+   The colours are fixed here because quick.html does not share the other pages' variables. */
+.build:not(.play) [data-build]:not(.is-built) { opacity:0; }
+html { scroll-padding-bottom:64px; } .js-dock body { padding-bottom:var(--dock); }
+:root { --dock:36px; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; } @media (pointer:coarse) { :root { --dock:44px; } }
+
+.frames { position:absolute; inset:0 auto auto 0; width:0; height:0; z-index:4; pointer-events:none; }
+.frame { position:absolute; border:1.5px dashed; } .frame b { position:absolute; right:-1.5px; bottom:100%; padding:2px 7px; background:#182736; color:#f5f5f0; font:500 12px/1.5 var(--mono); white-space:nowrap; }
+.frame i { position:absolute; inset:0 0 auto; height:3px; background:#e0a040; }
+
+.dock { position:fixed; inset:auto 0 0; z-index:8; background:#182736; color:#f5f5f0; font:500 13px/1.6 var(--mono); view-transition-name:dock; }
+.dock::before { content:''; position:absolute; inset:0 0 auto; height:1px; background:#41687f; }
+.dock .made-bar { position:absolute; inset:0 0 auto; height:3px; background:#e0a040; transform:scaleX(0); transform-origin:left; transition:transform 300ms cubic-bezier(.23,1,.32,1); }
+.dock ol { margin:0; padding:0 clamp(14px,3.2vw,56px); border-top:10px solid transparent; height:calc(6*1.6em + 10px); overflow:hidden; list-style:none; } .dock:not(.open) ol { display:none; } .dock.is-reading ol { height:min(46vh,420px); overflow:auto; overscroll-behavior:contain; }
+.dock li::before { content:none; } .dock li { margin:0; padding:0; line-height:inherit; display:grid; grid-template-columns:4.6em minmax(0,1fr) auto; gap:0 1.2em; max-width:86em; } .dock li > * { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dock li > :first-child { color:#9fc3d0; } .dock li > :last-child { color:#c3d2d7; font-variant-numeric:tabular-nums; } .dock .ask > *,.dock .done > :first-child { color:#f0b65c; } .dock .note { display:block; color:#b9c8cc; }
+.dock > div:last-child { display:flex; align-items:center; gap:clamp(12px,2vw,26px); min-height:var(--dock); padding:0 clamp(14px,3.2vw,56px); }
+.dock p { flex:1; min-width:0; margin:0; max-width:none; font:inherit; color:inherit; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .dock p::before { content:''; display:inline-block; width:.55em; height:1.05em; margin-right:.9em; vertical-align:-.18em; background:#f0b65c; }
+.dock.open:not(.is-reading) p::before { animation:caret 700ms steps(2,jump-none) infinite; } @keyframes caret { to { opacity:0; } }
+.dock output { color:#c3d2d7; white-space:nowrap; font:inherit; font-variant-numeric:tabular-nums; }
+.dock button { min-height:var(--dock); min-width:0; padding:0 2px; background:none; border:0; color:#f5f5f0; font:inherit; text-decoration:underline; text-underline-offset:.25em; cursor:pointer; } .dock button:focus-visible { outline:3px solid #f0b65c; outline-offset:-3px; }
+@media (max-width:640px) { .dock { font-size:12px; } .dock ol { height:calc(4*1.6em + 10px); } }
+@media (prefers-reduced-motion:reduce) { .dock .made-bar { transition:none; } }
+@media print { .dock,.frames { display:none; } .build [data-build] { opacity:1 !important; } }

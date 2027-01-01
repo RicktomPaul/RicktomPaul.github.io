@@ -26,6 +26,14 @@
   </script>
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
+  <link rel="stylesheet" href="build.css">
+  <link rel="stylesheet" href="scroll.css">
+  <script>
+    // Blocks marked data-build start empty and are filled by build.js. Without it, or with reduced motion, the finished page shows.
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { const c = document.documentElement.classList; c.add('build'); setTimeout(() => c.contains('built') || c.remove('build'), 2500); }
+  </script>
+  <script src="build.js" defer onerror="document.documentElement.classList.remove('build')"></script>
+  <script src="scroll.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#experience">Skip to work experience</a>
@@ -68,14 +76,14 @@
       <div class="line" aria-hidden="true" hidden><i></i><svg viewBox="0 0 34 62"><path class="beam" d="M4 60H12L15 104H-6ZM22 60H30L40 104H19Z" fill="#ffc91f"/><rect width="34" height="62" rx="7" fill="#ff6a3d"/><path class="brake" d="M4 -1H12V4H4ZM22 -1H30V4H22Z" fill="#e0182d"/><path d="M5 60Q17 65 29 60L27 46H7Z" fill="#123049"/><path d="M8 6H26V14H8Z" fill="#c94c2e"/><path d="M12 22H22V36H12Z" fill="#c94c2e"/></svg></div>
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
-        <article>
+        <article data-build="entry">
           <h3>Canada Travel Map</h3>
           <p class="place"><a href="https://ricktompaul.github.io/canada-travel/">Visit Canada Travel Map</a></p>
           <p class="when">2026</p>
           <p>An interactive map for tracking which of Canada’s 293 census divisions you have visited. It includes travel guides, a multi-stop trip planner with budgets, and poster and PDF downloads.</p>
           <p class="stack">Built with <span class="tech">React</span>, <span class="tech">JavaScript</span>, <span class="tech">CSS</span> and <span class="tech">D3</span></p>
         </article>
-        <article id="transit">
+        <article id="transit" data-build="entry">
           <h3>Winnipeg Live Transit</h3>
           <p class="place">Live bus map and trip planner</p>
           <p class="when">2026</p>
@@ -85,7 +93,7 @@
       </section>
       <section id="experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Work experience</h2>
-        <article>
+        <article data-build="entry">
           <h3>Security Guard</h3>
           <p class="place">Siloam Mission, employed by Tacit Investigation</p>
           <p class="when">2026 – Present</p>
@@ -94,7 +102,7 @@
             <li>Follow access control procedures, report concerns and help resolve conflicts.</li>
           </ul>
         </article>
-        <article>
+        <article data-build="entry">
           <h3>Security Guard</h3>
           <p class="place">GRETA Bar</p>
           <p class="when">2026 – Present</p>
@@ -103,7 +111,7 @@
             <li>Address guest concerns calmly and work with staff to keep the venue safe.</li>
           </ul>
         </article>
-        <article>
+        <article data-build="entry">
           <h3>Banquet Server / Bartender</h3>
           <p class="place">RBC Convention Centre</p>
           <p class="when">2024 – 2026</p>
@@ -112,7 +120,7 @@
             <li>Coordinated with teammates to handle guest requests and keep service on schedule.</li>
           </ul>
         </article>
-        <article>
+        <article data-build="entry">
           <h3>Bartender</h3>
           <p class="place">Little Brown Jug</p>
           <p class="when">2024 – 2025</p>
@@ -120,7 +128,7 @@
             <li>Served drinks promptly and followed responsible beverage service regulations.</li>
           </ul>
         </article>
-        <article>
+        <article data-build="entry">
           <h3>Sales Executive</h3>
           <p class="place">MetLife Alico</p>
           <p class="when">2021 – 2023</p>
@@ -133,12 +141,12 @@
       </section>
       <section id="education" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
-        <article>
+        <article data-build="entry">
           <h3>Bachelor of Science</h3>
           <p class="place">University of Manitoba</p>
           <p class="when">2024 – Present</p>
         </article>
-        <article>
+        <article data-build="entry">
           <h3>Diploma in Management and Leadership</h3>
           <p class="place">Dolphin Training Center</p>
           <p class="when">2020 – 2022</p>
@@ -146,7 +154,7 @@
       </section>
       <section id="qualifications" aria-labelledby="qualifications-title">
         <h2 id="qualifications-title">Qualifications</h2>
-        <article>
+        <article data-build="entry">
           <dl>
             <div><dt>Client service &amp; sales</dt><dd>Client relationship management, needs assessment, consultative sales and customer service</dd></div>
             <div><dt>Security &amp; operations</dt><dd>Conflict resolution, identity verification, documentation and regulatory compliance</dd></div>

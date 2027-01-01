@@ -5,59 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shop Ledger: case study by Ricktom Paul</title>
   <meta name="description" content="How an offline-first sales, stock and invoicing system for a grocery shop works: architecture, access control, trade-offs and testing.">
-  <meta name="theme-color" content="#070807">
+  <meta name="theme-color" content="#f5f5f0">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://ricktompaul.github.io/shop-ledger.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ricktompaul.github.io/shop-ledger.html">
   <meta property="og:title" content="Shop Ledger: case study by Ricktom Paul">
   <meta property="og:description" content="How an offline-first sales, stock and invoicing system for a grocery shop works: architecture, access control, trade-offs and testing.">
-  <meta property="og:image" content="https://ricktompaul.github.io/assets/preview-home.png">
+  <meta property="og:image" content="https://ricktompaul.github.io/assets/preview-record.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ricktom Paul, computer science student at the University of Manitoba">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/alumnisans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="look.css">
+  <link rel="icon" href="assets/mark-record.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="case.css">
   <script src="home.js" defer></script>
+  <link rel="stylesheet" href="build.css">
+  <link rel="stylesheet" href="scroll.css">
+  <script>
+    // Blocks marked data-build start empty and are filled by build.js. Without it, or with reduced motion, the finished page shows.
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { const c = document.documentElement.classList; c.add('build'); setTimeout(() => c.contains('built') || c.remove('build'), 2500); }
+  </script>
+  <script src="build.js" defer onerror="document.documentElement.classList.remove('build')"></script>
+  <script src="scroll.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <a class="name" href="index.html">Ricktom Paul</a>
     <nav aria-label="Main">
-      <a class="keep" href="index.html#work">Work</a>
+      <a class="keep" href="index.html#work">Projects</a>
       <a href="index.html#skills">Skills</a>
       <a href="index.html#education">Education</a>
       <a href="index.html#experience">Experience</a>
       <a class="keep" href="index.html#contact">Contact</a>
     </nav>
-    <a class="button" href="assets/Ricktom-Paul-Technical-Resume.pdf" download aria-label="Resume, download PDF">Resume</a>
+    <a class="button" href="assets/Ricktom-Paul-Developer-Resume.pdf" download aria-label="Résumé, download PDF">Résumé</a>
   </header>
   <main id="main">
     <div class="case-head">
       <h1 style="view-transition-name:shop">Shop Ledger</h1>
       <div>
-        <p class="lead">Sales, stock, supplier invoices, customer dues and a daily dashboard for a grocery shop in Bangladesh, entirely in Bangla.</p>
+        <p class="lead" data-build="lead">Sales, stock, supplier invoices, customer dues and a daily dashboard for a grocery shop in Bangladesh, entirely in Bangla.</p>
         <div class="actions"><a class="button" href="mailto:paulricktom@gmail.com?subject=Shop%20Ledger">Ask me about it</a></div>
       </div>
     </div>
-    <dl class="facts-line">
+    <dl class="facts-line" data-build="facts">
       <div><dt>Built with</dt><dd>TypeScript, React, PostgreSQL, Supabase, Electron, Capacitor</dd></div>
       <div><dt>When</dt><dd>2026</dd></div>
       <div><dt>Status</dt><dd>Packaged for Windows, Mac and Android. Source code is private.</dd></div>
     </dl>
-    <figure class="case-shot">
-      <img class="spill" src="assets/work/shop-day-640.webp" width="640" height="427" alt="" aria-hidden="true">
+    <figure class="case-shot" data-build="screenshot">
       <img src="assets/work/shop-day.webp" srcset="assets/work/shop-day-640.webp 640w, assets/work/shop-day.webp 1200w, assets/work/shop-day-2000.webp 2000w" sizes="96vw" width="1200" height="800" alt="Shop Ledger with sample data, translated into English: today’s sales, cash, dues and money in hand" decoding="async">
       <figcaption>The owner’s daily dashboard. The app is in Bangla; I translated the labels into English for this picture. The shop, people and amounts are all sample data.</figcaption>
     </figure>
     <div class="system board">
       <h2>How it fits together</h2>
       <p class="say">Switch a part off to see what the shop can still do.</p>
-      <div class="flow arrive">
+      <div class="flow arrive" data-build="system">
         <div class="feeds">
           <div class="feed">
             <div>
@@ -104,13 +110,13 @@
     <div class="reading">
     <section class="study">
       <h2>The problem</h2>
-      <div class="text">
+      <div class="text" data-build="notes">
 <p>The shop sells at retail and wholesale, many customers buy on credit, and prices change often. The internet drops, but a sale cannot wait. The owner reads only Bangla, and employees must not see bank balances or profit.</p>
       </div>
     </section>
     <section class="study">
       <h2>Decisions and trade-offs</h2>
-      <div class="text">
+      <div class="text" data-build="notes">
 <h3>A ledger that only grows</h3>
         <p>Every sale, payment and stock change is a new record with its own ID. Stock, dues and balances are worked out from those records. A mistake is cancelled by another record, not by an edit. The cost: totals take more work as the ledger grows, so the owner can close a finished year.</p>
         <h3>Save first, then show</h3>
@@ -122,7 +128,7 @@
     </section>
     <section class="study">
       <h2>Security and privacy</h2>
-      <div class="text">
+      <div class="text" data-build="notes">
 <ul>
           <li>Roles are enforced in the database, not only hidden on screen. An employee’s device never receives costs, bank balances or profit.</li>
           <li>Local records are encrypted with AES-GCM. The key is protected by the user’s PIN, with growing delays after wrong tries.</li>
@@ -133,14 +139,14 @@
     </section>
     <section class="study">
       <h2>Testing and deployment</h2>
-      <div class="text">
+      <div class="text" data-build="notes">
 <p>286 unit tests cover money, dues, stock, sync, encryption and year closing. A second suite runs the database migrations in a local PostgreSQL engine and checks what each role can read and write.</p>
         <p>The backend began on a self-hosted Supabase stack in Docker and moved to Supabase’s cloud, so that phones could sync without a computer left on. Testers get a separate Docker image that holds only sample data.</p>
       </div>
     </section>
     <section class="study">
       <h2>What is still open</h2>
-      <div class="text">
+      <div class="text" data-build="notes">
 <p>The database suite needs a small update after the latest migration. The free cloud plan has no automatic backups, so the shop needs its own scheduled export. The tests run by hand, not yet on every push.</p>
       </div>
     </section>
@@ -152,7 +158,7 @@
   </main>
   <footer class="end">
     <a href="mailto:paulricktom@gmail.com">paulricktom@gmail.com</a>
-    <a href="assets/Ricktom-Paul-Technical-Resume.pdf" download>Resume (PDF)</a>
+    <a href="assets/Ricktom-Paul-Developer-Resume.pdf" download>Résumé (PDF)</a>
     <a href="https://github.com/RicktomPaul" rel="me">GitHub</a>
   </footer>
 </body>

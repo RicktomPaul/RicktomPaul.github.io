@@ -1,0 +1,28 @@
+/* Build Record. Colours, type and controls shared by the home page and every case study.
+   Albert Sans is a local file under the SIL Open Font License, so no page waits for another server. */
+@font-face { font-family:Albert; src:url(assets/fonts/albertsans.woff2) format('woff2'); font-weight:100 900; font-display:swap; }
+@view-transition { navigation:auto; }
+:root {
+  color-scheme:light; --snow:#f5f5f0; --ink:#182736; --river:#225e79; --amber:#c18638; --sheet:#fdfdfb; --mist:#dce5e6; --line:#b9c8cc; --slate:#465766; --deep:#21364a;
+  --text:Albert,"Helvetica Neue",Arial,sans-serif; --bangla:"Kohinoor Bangla","Noto Sans Bengali","Nirmala UI",Vrinda,sans-serif;
+  --edge:clamp(20px,3.2vw,56px); --gutter:clamp(20px,2.4vw,40px); --gap:clamp(80px,9vw,144px); --out:cubic-bezier(.23,1,.32,1); --in-out:cubic-bezier(.77,0,.175,1);
+}
+*,::before,::after { box-sizing:border-box; margin:0; }
+[hidden] { display:none !important; }
+html { -webkit-text-size-adjust:100%; scrollbar-color:var(--river) var(--mist); background:var(--snow); }
+body { color:var(--ink); background:var(--snow); font:400 clamp(1.0625rem,1rem + .25vw,1.1875rem)/1.5 var(--text); }
+h1,h2,h3 { font:700 1em/1.04 var(--text); letter-spacing:-.03em; text-wrap:balance; }
+p { text-wrap:pretty; } b,strong { font-weight:700; } a { color:inherit; text-underline-offset:.2em; text-decoration-thickness:.07em; }
+img,svg { display:block; max-width:100%; height:auto; } ul,ol,dl,dd { padding:0; list-style:none; } button { font:inherit; color:inherit; border:0; cursor:pointer; }
+::selection { background:var(--river); color:var(--snow); }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.skip { position:absolute; left:var(--edge); top:-90px; z-index:9; padding:13px 18px; background:var(--ink); color:var(--snow); font-weight:600; } .skip:focus { top:10px; outline-color:var(--ink); }
+.button { display:inline-flex; align-items:center; min-height:52px; padding:0 24px; background:var(--ink); color:var(--snow); font-weight:600; text-decoration:none; transition:transform 160ms var(--out),background-color 160ms ease; }
+.button.calm { background:var(--mist); color:var(--ink); } .button:active,.choice:active,.switch:active { transform:scale(.98); } .button:focus-visible { outline-color:var(--ink); }
+.plain { display:inline-flex; align-items:center; min-height:44px; font-weight:600; color:var(--river); }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:26px; }
+@media (hover:hover) and (pointer:fine) { .button:hover { background:var(--river); } .button.calm:hover { background:var(--line); } nav a:hover { text-decoration:underline; } }
+.end { display:flex; flex-wrap:wrap; gap:4px 28px; padding:24px var(--edge) 32px; background:var(--ink); color:var(--snow); font-weight:600; } .end a { display:inline-flex; align-items:center; min-height:44px; }
+@media (prefers-reduced-motion:reduce) { *,::before,::after { animation:none !important; transition-duration:1ms !important; } @view-transition { navigation:none; } }
+@media print { .skip,nav,.actions,.onward,.replay { display:none !important; } .proof .set { display:block !important; } }

@@ -5,58 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>University Planner: case study by Ricktom Paul</title>
   <meta name="description" content="How University Planner checks a timetable, saves it safely and finds a walking route: design, trade-offs and testing.">
-  <meta name="theme-color" content="#070807">
+  <meta name="theme-color" content="#f5f5f0">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://ricktompaul.github.io/planner.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ricktompaul.github.io/planner.html">
   <meta property="og:title" content="University Planner: case study by Ricktom Paul">
   <meta property="og:description" content="How University Planner checks a timetable, saves it safely and finds a walking route: design, trade-offs and testing.">
-  <meta property="og:image" content="https://ricktompaul.github.io/assets/preview-home.png">
+  <meta property="og:image" content="https://ricktompaul.github.io/assets/preview-record.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ricktom Paul, computer science student at the University of Manitoba">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/alumnisans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="look.css">
+  <link rel="icon" href="assets/mark-record.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="case.css">
   <link rel="stylesheet" href="planner.css">
   <script src="planner.js" defer></script>
+  <link rel="stylesheet" href="build.css">
+  <link rel="stylesheet" href="scroll.css">
+  <script>
+    // Blocks marked data-build start empty and are filled by build.js. Without it, or with reduced motion, the finished page shows.
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { const c = document.documentElement.classList; c.add('build'); setTimeout(() => c.contains('built') || c.remove('build'), 2500); }
+  </script>
+  <script src="build.js" defer onerror="document.documentElement.classList.remove('build')"></script>
+  <script src="scroll.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <a class="name" href="index.html">Ricktom Paul</a>
     <nav aria-label="Main">
-      <a class="keep" href="index.html#work">Work</a>
+      <a class="keep" href="index.html#work">Projects</a>
       <a href="index.html#skills">Skills</a>
       <a href="index.html#education">Education</a>
       <a href="index.html#experience">Experience</a>
       <a class="keep" href="index.html#contact">Contact</a>
     </nav>
-    <a class="button" href="assets/Ricktom-Paul-Technical-Resume.pdf" download aria-label="Resume, download PDF">Resume</a>
+    <a class="button" href="assets/Ricktom-Paul-Developer-Resume.pdf" download aria-label="Résumé, download PDF">Résumé</a>
   </header>
   <main id="main">
     <div class="case-head">
       <h1 style="view-transition-name:planner">University Planner</h1>
       <div>
-        <p class="lead">A course planner that refuses a timetable you cannot walk. My project for COMP 2450 at the University of Manitoba.</p>
+        <p class="lead" data-build="lead">A course planner that refuses a timetable you cannot walk. My project for COMP 2450 at the University of Manitoba.</p>
         <div class="actions"><a class="button" href="mailto:paulricktom@gmail.com?subject=University%20Planner">Ask me about it</a></div>
       </div>
     </div>
-    <dl class="facts-line">
+    <dl class="facts-line" data-build="facts">
       <div><dt>Built with</dt><dd>Java 17, Maven, JUnit, Guava, JSON</dd></div>
       <div><dt>When</dt><dd>Fall 2026</dd></div>
       <div><dt>Status</dt><dd>Finished, runs in a terminal. The code is coursework, so it stays private.</dd></div>
     </dl>
-    <figure class="case-shot">
-      <img class="spill" src="assets/work/planner-route-640.webp" width="640" height="427" alt="" aria-hidden="true">
+    <figure class="case-shot" data-build="screenshot">
       <img src="assets/work/planner-route.webp" srcset="assets/work/planner-route-640.webp 640w, assets/work/planner-route.webp 1200w, assets/work/planner-route-2000.webp 2000w" sizes="96vw" width="1200" height="800" alt="University Planner in a terminal: a Monday timetable with two classes, and a campus map with a 12-step route between their buildings" decoding="async">
       <figcaption>Output from the program, trimmed to a timetable and a route. The campus and its instructors are made up for the course.</figcaption>
     </figure>
     <div class="system board walkway">
-      <div class="ask">
+      <div class="ask" data-build="walk-check">
         <h2>Can you make the next class?</h2>
         <p class="say">Choose two back-to-back classes and how far you will walk.</p>
         <form class="pick" hidden>
@@ -66,7 +72,7 @@
         </form>
         <p class="answer" role="status">Science Hall to Arts Hall is 12 steps. With a limit of 15, the planner accepts both classes.</p>
       </div>
-      <figure>
+      <figure data-build="campus">
         <svg class="campus" viewBox="0 0 760 440" role="img" aria-label="Campus grid with four buildings, a blocked courtyard and the route the program chose">
         <path class="ground" d="M20 20h0M60 20h0M100 20h0M140 20h0M180 20h0M220 20h0M260 20h0M300 20h0M340 20h0M380 20h0M420 20h0M460 20h0M500 20h0M540 20h0M580 20h0M620 20h0M660 20h0M700 20h0M740 20h0M20 60h0M180 60h0M220 60h0M260 60h0M300 60h0M340 60h0M380 60h0M420 60h0M460 60h0M500 60h0M540 60h0M580 60h0M740 60h0M20 100h0M180 100h0M220 100h0M260 100h0M300 100h0M340 100h0M380 100h0M420 100h0M460 100h0M500 100h0M540 100h0M580 100h0M740 100h0M20 140h0M180 140h0M220 140h0M260 140h0M300 140h0M340 140h0M380 140h0M420 140h0M460 140h0M500 140h0M540 140h0M580 140h0M740 140h0M20 180h0M60 180h0M100 180h0M140 180h0M180 180h0M220 180h0M260 180h0M300 180h0M340 180h0M420 180h0M460 180h0M500 180h0M540 180h0M580 180h0M620 180h0M660 180h0M700 180h0M740 180h0M20 220h0M60 220h0M100 220h0M140 220h0M180 220h0M220 220h0M260 220h0M300 220h0M460 220h0M500 220h0M540 220h0M580 220h0M620 220h0M660 220h0M700 220h0M740 220h0M20 260h0M60 260h0M100 260h0M140 260h0M180 260h0M220 260h0M260 260h0M300 260h0M340 260h0M420 260h0M460 260h0M500 260h0M540 260h0M580 260h0M620 260h0M660 260h0M700 260h0M740 260h0M20 300h0M180 300h0M220 300h0M260 300h0M300 300h0M340 300h0M380 300h0M420 300h0M460 300h0M500 300h0M540 300h0M580 300h0M740 300h0M20 340h0M180 340h0M220 340h0M260 340h0M300 340h0M340 340h0M380 340h0M420 340h0M460 340h0M500 340h0M540 340h0M580 340h0M740 340h0M20 380h0M180 380h0M220 380h0M260 380h0M300 380h0M340 380h0M380 380h0M420 380h0M460 380h0M500 380h0M540 380h0M580 380h0M740 380h0M20 420h0M60 420h0M100 420h0M140 420h0M180 420h0M220 420h0M260 420h0M300 420h0M340 420h0M380 420h0M420 420h0M460 420h0M500 420h0M540 420h0M580 420h0M620 420h0M660 420h0M700 420h0M740 420h0"/>
         <rect class="wall" x="360" y="160" width="40" height="40"/>
@@ -85,14 +91,14 @@
     <div class="reading">
     <section class="study">
       <h2>The problem</h2>
-      <div class="text">
+      <div class="text" data-build="notes">
 <p>A timetable can look fine and still fail. Two classes may touch at 10:00 but sit in buildings too far apart, or a new class may cover an instructor’s office hours.</p>
 <p>The planner checks overlaps, office hours and the walk between back-to-back classes before it accepts a change. It also remembers the schedule between runs.</p>
       </div>
     </section>
     <section class="study">
       <h2>Decisions and trade-offs</h2>
-      <div class="text">
+      <div class="text" data-build="notes">
 <h3>Save first, then change memory</h3>
 <p>Each change is written to a temporary file, read back and compared, then swapped in as one step. If the save fails, the old file and the schedule on screen both stay as they were. The cost: every change rewrites the whole file, which is fine for one student.</p>
 <h3>Refuse a damaged file</h3>
@@ -105,14 +111,14 @@
     </section>
     <section class="study">
       <h2>Testing</h2>
-      <div class="text">
+      <div class="text" data-build="notes">
 <p>60 JUnit tests pass: 53 for the planner and 7 for the stack. They cover 93.5% of the lines in the rules and data model.</p>
 <p>The course also supplied five stack classes, some of them faulty. My tests run 300 random sequences of 1,000 operations against a simple list and compare every answer. They found the fault in four. The fifth showed none.</p>
       </div>
     </section>
     <section class="study">
       <h2>What is still open</h2>
-      <div class="text">
+      <div class="text" data-build="notes">
 <p>A breadth-first search would give the shortest route, so a class is never refused because of a detour. The campus is fixed in the code, and there is no graphical interface.</p>
       </div>
     </section>
@@ -124,7 +130,7 @@
   </main>
   <footer class="end">
     <a href="mailto:paulricktom@gmail.com">paulricktom@gmail.com</a>
-    <a href="assets/Ricktom-Paul-Technical-Resume.pdf" download>Resume (PDF)</a>
+    <a href="assets/Ricktom-Paul-Developer-Resume.pdf" download>Résumé (PDF)</a>
     <a href="https://github.com/RicktomPaul" rel="me">GitHub</a>
   </footer>
 </body>
