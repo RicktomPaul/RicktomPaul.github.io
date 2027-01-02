@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Winnipeg Live Transit: case study by Ricktom Paul</title>
   <meta name="description" content="How Winnipeg Live Transit estimates every bus position without public GPS: architecture, trade-offs, security and testing.">
-  <meta name="theme-color" content="#f5f5f0">
+  <meta name="theme-color" content="#101212">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://ricktompaul.github.io/transit.html">
   <meta property="og:type" content="website">
@@ -18,119 +18,142 @@
   <meta property="og:image:alt" content="Ricktom Paul, computer science student at the University of Manitoba">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark-record.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="case.css">
-  <script src="home.js" defer></script>
-  <link rel="stylesheet" href="build.css">
-  <link rel="stylesheet" href="scroll.css">
-  <script>
-    // Blocks marked data-build start empty and are filled by build.js. Without it, or with reduced motion, the finished page shows.
-    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { const c = document.documentElement.classList; c.add('build'); setTimeout(() => c.contains('built') || c.remove('build'), 2500); }
-  </script>
-  <script src="build.js" defer onerror="document.documentElement.classList.remove('build')"></script>
-  <script src="scroll.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=28237c36b118">
+  <link rel="stylesheet" href="case.css?v=c1f27a32f88e">
+  <script src="site.js?v=eb6fc75f0c2f" defer></script>
+  <script src="home.js?v=682c5dd8d8b4" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="bar">
-    <a class="name" href="index.html">Ricktom Paul</a>
-    <nav aria-label="Main">
-      <a class="keep" href="index.html#work">Projects</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#education">Education</a>
-      <a href="index.html#experience">Experience</a>
-      <a class="keep" href="index.html#contact">Contact</a>
-    </nav>
-    <a class="button" href="assets/Ricktom-Paul-Developer-Resume.pdf" download aria-label="Résumé, download PDF">Résumé</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="autograph" href="index.html#top" aria-label="Ricktom Paul home"><img src="assets/ricktom-paul.svg" width="180" height="50" alt="Ricktom Paul"></a>
+      <nav class="site-nav" id="navigation" aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a><a href="quick.html">Résumé</a></nav>
+      <div class="mast-actions">
+        <button class="term-launch" aria-label="Open terminal" aria-haspopup="dialog" aria-controls="terminal" aria-keyshortcuts="Control+k Meta+k" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg><span>Terminal</span><kbd>Ctrl K</kbd></button>
+        <button class="nav-open" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+      </div>
+    </div>
   </header>
-  <main id="main">
-    <div class="case-head">
-      <h1 style="view-transition-name:transit">Winnipeg Live Transit</h1>
-      <div>
-        <p class="lead" data-build="lead">A live map of every Winnipeg Transit bus, for a city whose public data has no bus GPS.</p>
-        <div class="actions"><a class="button" href="mailto:paulricktom@gmail.com?subject=Winnipeg%20Live%20Transit">Ask me about it</a></div>
+  <dialog class="shell" id="terminal" aria-labelledby="shell-title">
+    <div class="shell-top"><h2 id="shell-title"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> ricktom@portfolio</h2><button type="button" aria-label="Close terminal"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <form class="shell-form">
+      <label for="command"><span aria-hidden="true">~ $</span><span class="sr-only">Enter a command</span></label>
+      <input id="command" placeholder="Type a command" autocomplete="off" autocorrect="off" autocapitalize="none" enterkeyhint="go" spellcheck="false" maxlength="64" autofocus>
+      <button aria-label="Run command"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5v10H4m6-6-6 6 6 6"/></svg></button>
+    </form>
+    <div class="shell-out" aria-live="polite"></div>
+  </dialog>
+  <main id="main" class="case-file">
+    <div class="wrap case-head">
+      <div class="case-intro">
+        <p class="case-label"><a href="index.html#work">Projects</a> <span aria-hidden="true">/</span> Personal project <span aria-hidden="true">/</span> 2026</p>
+        <h1 style="view-transition-name:transit">Winnipeg Live Transit</h1>
+        <p class="case-lead">Winnipeg publishes delays but no bus GPS. I combined live delays with timetables to estimate bus positions and update the map every three seconds.</p>
+        <div class="actions">
+          <a class="button" href="#demo">Test the feeds</a>
+          <a class="plain" href="mailto:paulricktom@gmail.com?subject=Winnipeg%20Live%20Transit">Ask me about it</a>
+        </div>
       </div>
+      <figure class="case-shot">
+        <a class="inspect" href="assets/work/transit-map-2000.webp" aria-label="Enlarge transit map">
+          <span class="shot-tools"><span>Transit map</span><span>Enlarge <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2H2v4m8-4h4v4M2 10v4h4m4 0h4v-4"/></svg></span></span>
+          <img src="assets/work/transit-map.webp" srcset="assets/work/transit-map-640.webp 640w, assets/work/transit-map.webp 1200w, assets/work/transit-map-2000.webp 2000w" sizes="(max-width:900px) 90vw, (max-width:1333px) 48vw, 640px" width="1200" height="800" alt="Winnipeg Live Transit: a map of downtown Winnipeg with a numbered marker for each bus" decoding="async">
+        </a>
+        <figcaption>Local timetable mode, with the clock set to the afternoon. Map data © OpenStreetMap contributors.</figcaption>
+      </figure>
     </div>
-    <dl class="facts-line" data-build="facts">
+
+    <dl class="wrap facts-line">
       <div><dt>Built with</dt><dd>Python, FastAPI, WebSocket, JavaScript, MapLibre</dd></div>
-      <div><dt>When</dt><dd>2026</dd></div>
-      <div><dt>Status</dt><dd>Runs on my own computer. No public demo yet. Source code is private.</dd></div>
+      <div><dt>Testing</dt><dd>116 Python tests and 7 JavaScript tests run on every push.</dd></div>
+      <div><dt>Status</dt><dd>Runs locally. No public demo yet. Source code is private.</dd></div>
     </dl>
-    <figure class="case-shot" data-build="screenshot">
-      <img src="assets/work/transit-map.webp" srcset="assets/work/transit-map-640.webp 640w, assets/work/transit-map.webp 1200w, assets/work/transit-map-2000.webp 2000w" sizes="96vw" width="1200" height="800" alt="Winnipeg Live Transit: a map of downtown Winnipeg with a numbered marker for each bus" decoding="async">
-      <figcaption>The app running locally in timetable mode, with the clock set to the afternoon. Map data © OpenStreetMap contributors.</figcaption>
-    </figure>
-    <div class="system board">
-      <h2>How it fits together</h2>
-      <p class="say">Switch a source off to see what the map does without it.</p>
-      <div class="flow arrive" data-build="system">
-        <div class="feeds">
-          <div class="feed">
-            <div>
-              <button class="switch" type="button" aria-pressed="true" disabled><span class="knob" aria-hidden="true"></span><span>Live delay feed</span></button>
-              <p class="state"><span class="with"><b>On: </b>Each bus shifts forward or back along its real route shape.</span> <span class="without"><b>Off: </b>Buses run on the timetable, and the app marks them Timetable.</span></p>
-            </div>
-            <div class="tube fed" aria-hidden="true"><i></i></div>
-          </div>
-          <div class="feed">
-            <div>
-              <button class="switch" type="button" aria-pressed="true" disabled><span class="knob" aria-hidden="true"></span><span>Rider phones</span></button>
-              <p class="state"><span class="with"><b>On: </b>After three good fixes, the bus moves to where its riders are.</span> <span class="without"><b>Off: </b>The bus returns to the timetable and delay estimate.</span></p>
-            </div>
-            <div class="tube fed" aria-hidden="true"><i></i></div>
-          </div>
-          <div class="feed">
-            <div>
-              <button class="switch" type="button" aria-pressed="true" disabled><span class="knob" aria-hidden="true"></span><span>New timetable file</span></button>
-              <p class="state"><span class="with"><b>On: </b>Checked, then swapped in with no restart.</span> <span class="without"><b>Off: </b>If a download fails or is damaged, the last good timetable keeps working.</span></p>
-            </div>
-            <div class="tube fed" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-        <div class="core">
-          <h3>One FastAPI server</h3>
-          <ul>
-              <li>A single poller reads delays inside the public API’s limit of 100 requests a minute</li>
-              <li>An estimator places each bus on its route shape</li>
-              <li>State lives in memory, with no database to run</li>
-          </ul>
-        </div>
-        <div class="tube" aria-hidden="true"><i></i></div>
-        <div class="goes">
-          <h3>Every rider’s map</h3>
-          <ul>
-              <li>Positions pushed over WebSocket every 3 seconds</li>
-              <li>The browser moves each bus on between updates</li>
-              <li>The same web app is wrapped for Android and iOS</li>
-          </ul>
-        </div>
-      </div>
-      <p class="said sr-only" role="status"></p>
-    </div>
-    <div class="reading">
-    <section class="study">
-      <h2>The problem</h2>
-      <div class="text" data-build="notes">
-<p>A rider wants to know when to leave the house. The timetable says when a bus should come, and the public API says how late it is at a stop. Neither says where the bus is.</p>
+
+    <section class="wrap study">
+      <h2>When should I leave?</h2>
+      <div class="text">
+        <p>A rider wants to know when to leave the house. The timetable says when a bus should come, and the public API says how late it is at a stop. Neither says where the bus is.</p>
         <p>The app has to combine them, and it has to be honest that every position is an estimate.</p>
       </div>
     </section>
-    <section class="study">
-      <h2>Decisions and trade-offs</h2>
-      <div class="text" data-build="notes">
-<h3>One poller, not one request per visitor</h3>
-        <p>Visitors never call the transit API. The server spends up to 60 requests a minute on the stops that cover the most buses and keeps 30 for visitors’ lookups. The cost: a delay can be a minute or more old.</p>
-        <h3>Memory instead of a database</h3>
-        <p>The timetable is about 4 MB, so one process can hold it. That keeps the system small. The cost: a restart forgets shared rides, and a second server would need shared storage.</p>
-        <h3>A pause at every stop</h3>
-        <p>The timetable has no waiting times, so buses drawn at a constant speed never stopped. I added a short pause at each stop and kept the arrival times unchanged.</p>
-        <figure><img src="assets/work/transit-bus.webp" srcset="assets/work/transit-bus-640.webp 640w, assets/work/transit-bus.webp 1200w, assets/work/transit-bus-2000.webp 2000w" sizes="(max-width:1000px) 92vw, 60vw" width="1200" height="800" alt="An FX4 bus in 3D on Portage Avenue, with its next stops listed and a note that no live data is available" loading="lazy" decoding="async"><figcaption>One bus on Portage Avenue in 3D. The panel says the position comes from the timetable.</figcaption></figure>
+
+    <section class="case-demo" id="demo" aria-labelledby="demo-title">
+      <div class="wrap board">
+        <h2 id="demo-title">What if a feed drops out?</h2>
+        <p class="say">Switch a source off to see how the map handles missing information.</p>
+        <div class="flow" data-reveal>
+          <div class="feeds">
+            <h3 class="case-label">Data sources</h3>
+            <div class="feed">
+              <div>
+                <button class="switch" type="button" aria-pressed="true" disabled><span class="knob" aria-hidden="true"></span><span>Live delay feed</span></button>
+                <p class="state"><span class="with"><b>On. </b>Each bus shifts forward or back along its real route shape.</span> <span class="without"><b>Off. </b>Buses run on the timetable, and the app marks them Timetable.</span></p>
+              </div>
+              <div class="tube fed" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="feed">
+              <div>
+                <button class="switch" type="button" aria-pressed="true" disabled><span class="knob" aria-hidden="true"></span><span>Rider phones</span></button>
+                <p class="state"><span class="with"><b>On. </b>After three good fixes, the bus moves to where its riders are.</span> <span class="without"><b>Off. </b>The bus returns to the timetable and delay estimate.</span></p>
+              </div>
+              <div class="tube fed" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="feed">
+              <div>
+                <button class="switch" type="button" aria-pressed="true" disabled><span class="knob" aria-hidden="true"></span><span>New timetable file</span></button>
+                <p class="state"><span class="with"><b>On. </b>Checked, then swapped in with no restart.</span> <span class="without"><b>Off. </b>If a download fails or is damaged, the last good timetable keeps working.</span></p>
+              </div>
+              <div class="tube fed" aria-hidden="true"><i></i></div>
+            </div>
+          </div>
+          <div class="core">
+            <p class="case-label">Processing</p>
+            <h3>One FastAPI server</h3>
+            <ul>
+                <li>A single poller reads delays inside the public API’s limit of 100 requests a minute</li>
+                <li>An estimator places each bus on its route shape</li>
+                <li>State lives in memory, with no database to run</li>
+            </ul>
+          </div>
+          <div class="tube" aria-hidden="true"><i></i></div>
+          <div class="goes">
+            <p class="case-label">Delivery</p>
+            <h3>Every rider’s map</h3>
+            <ul>
+                <li>Positions pushed over WebSocket every 3 seconds</li>
+                <li>The browser moves each marker between updates</li>
+                <li>The same web app is wrapped for Android and iOS</li>
+            </ul>
+          </div>
+        </div>
+        <p class="said sr-only" role="status"></p>
       </div>
     </section>
-    <section class="study">
+
+    <section class="wrap study">
+      <h2>Decisions and trade-offs</h2>
+      <div class="text">
+        <h3>One poller for every visitor</h3>
+        <p>Visitors never call the transit API. The server spends up to 60 requests a minute on the stops that cover the most buses and keeps 30 for visitors’ lookups. A delay can therefore be a minute or more old.</p>
+        <h3>Memory instead of a database</h3>
+        <p>The timetable is about 4 MB, so one process can hold it. That keeps the system small. A restart loses shared rides, and a second server would need shared storage.</p>
+        <h3>A pause at every stop</h3>
+        <p>The timetable has no waiting times, so buses drawn at a constant speed never stopped. I added a short pause at each stop and kept the arrival times unchanged.</p>
+        <figure class="case-shot" data-reveal>
+          <a class="inspect" href="assets/work/transit-bus-2000.webp" aria-label="Enlarge bus details">
+            <span class="shot-tools"><span>Bus details</span><span>Enlarge <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2H2v4m8-4h4v4M2 10v4h4m4 0h4v-4"/></svg></span></span>
+            <img src="assets/work/transit-bus.webp" srcset="assets/work/transit-bus-640.webp 640w, assets/work/transit-bus.webp 1200w, assets/work/transit-bus-2000.webp 2000w" sizes="(max-width:900px) 90vw, (max-width:1333px) 48vw, 640px" width="1200" height="800" alt="An FX4 bus in 3D on Portage Avenue, with its next stops listed and a note that no live data is available" loading="lazy" decoding="async">
+          </a>
+          <figcaption>One bus on Portage Avenue in 3D. The panel says the position comes from the timetable.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap study">
       <h2>Security and privacy</h2>
-      <div class="text" data-build="notes">
-<ul>
+      <div class="text">
+        <ul>
           <li>There are no accounts. A shared ride uses an anonymous token, keeps only the last five fixes in memory and ends after two idle minutes.</li>
           <li>A rider’s position counts only if it is accurate, on the route, near the expected bus and moving at a believable speed.</li>
           <li>Requests and messages are capped at 4 KB, visitors have rate limits, and WebSocket connections from other sites are refused.</li>
@@ -138,29 +161,30 @@
         </ul>
       </div>
     </section>
-    <section class="study">
+
+    <section class="wrap study">
       <h2>Testing and deployment</h2>
-      <div class="text" data-build="notes">
-<p>116 Python tests and 7 JavaScript tests pass. GitHub Actions runs them with a linter on Python 3.12 and 3.14 for every push. One test compares the nearest-stop search with a brute-force search on the real stops.</p>
+      <div class="text">
+        <p>116 Python tests and 7 JavaScript tests pass. GitHub Actions runs them with a linter on Python 3.12 and 3.14 for every push. One test compares the nearest-stop search with a brute-force search on the real stops.</p>
         <p>The server runs under a supervisor on my own computer, over HTTPS on my home network.</p>
       </div>
     </section>
-    <section class="study">
+
+    <section class="wrap study">
       <h2>What is still open</h2>
-      <div class="text" data-build="notes">
-<p>Public hosting comes first. After that: checks on real phones, app store signing, and storage that survives a restart.</p>
+      <div class="text">
+        <p>Public hosting comes first. I still need to test on real phones, sign the apps for distribution and persist shared rides across restarts.</p>
       </div>
     </section>
-    </div>
-    <div class="next">
-      <h2>Next: Canada Travel Map</h2>
-      <div class="actions"><a class="button" href="travel-map.html">Read the case study</a><a class="button calm" href="index.html#work">All projects</a></div>
-    </div>
+
+    <nav class="wrap case-next" data-reveal aria-label="More projects">
+      <a href="travel-map.html" class="next-link">
+        <span class="case-label">Next case study</span>
+        <span>Canada Travel Map <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 16h25M17 5l11 11-11 11"/></svg></span>
+      </a>
+      <a class="plain" href="index.html#work">All projects</a>
+    </nav>
   </main>
-  <footer class="end">
-    <a href="mailto:paulricktom@gmail.com">paulricktom@gmail.com</a>
-    <a href="assets/Ricktom-Paul-Developer-Resume.pdf" download>Résumé (PDF)</a>
-    <a href="https://github.com/RicktomPaul" rel="me">GitHub</a>
-  </footer>
+  <footer class="colophon"><div class="wrap foot-inner"><span>© Ricktom Paul</span><a href="#top">Back to top <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></div></footer>
 </body>
 </html>

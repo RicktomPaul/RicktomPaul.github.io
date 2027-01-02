@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ricktom Paul: computer science student in Winnipeg</title>
-  <meta name="description" content="Ricktom Paul is a University of Manitoba Faculty of Science student studying computer science in Winnipeg. Four projects recorded from problem to result, work experience, education, skills and a one-page résumé.">
-  <meta name="theme-color" content="#f5f5f0">
+  <meta name="description" content="Ricktom Paul is a University of Manitoba Faculty of Science student studying computer science in Winnipeg. Explore four software projects, skills, work experience and a one-page résumé.">
+  <meta name="theme-color" content="#090b0d">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://ricktompaul.github.io/">
   <meta property="og:type" content="website">
@@ -13,168 +13,205 @@
   <meta property="og:image" content="https://ricktompaul.github.io/assets/preview-record.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ricktom Paul, computer science student in Winnipeg, above a drawing of a script made smaller">
+  <meta property="og:image:alt" content="Ricktom Paul, computer science student in Winnipeg, with an illustrated mountain sunrise">
   <link rel="icon" href="assets/mark-record.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="record.css">
-  <script>
-    // Decide before the first paint. The finished page is the default; "play" only adds the opening, once per visit.
-    (root => {
-      root.classList.add('js');
-      let seen = false;
-      try { seen = sessionStorage.drawn; sessionStorage.drawn = 1; } catch {}
-      if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion:reduce)').matches) root.classList.add('play');
-    })(document.documentElement);
-  </script>
-  <link rel="stylesheet" href="build.css">
-  <link rel="stylesheet" href="scroll.css">
-  <script>
-    // Blocks marked data-build start empty and are filled by build.js. Without it, or with reduced motion, the finished page shows.
-    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { const c = document.documentElement.classList; c.add('build'); setTimeout(() => c.contains('built') || c.remove('build'), 2500); }
-  </script>
-  <script src="build.js" defer onerror="document.documentElement.classList.remove('build')"></script>
-  <script src="scroll.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=28237c36b118">
+  <link rel="stylesheet" href="record.css?v=1253817167fc">
+  <link rel="preload" as="image" href="assets/sunrise.webp">
+  <meta property="og:description" content="Software projects, from an offline grocery ledger to a live transit map. Read Ricktom’s case studies and résumé.">
+  <meta property="og:url" content="https://ricktompaul.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="site.js?v=eb6fc75f0c2f" defer></script>
+  <script src="record.js?v=2f4a5e702f61" defer></script>
 </head>
-<body>
-  <a class="skip" href="#proof">Skip to the evidence</a>
-  <header class="hero">
-    <nav class="top" aria-label="Main"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
-    <h1><span>Ricktom Paul</span></h1>
-    <div class="plan">
-      <div class="who">
-        <p class="headline" data-build="headline">University of Manitoba Faculty of Science student studying computer science in Winnipeg.</p>
-        <div class="offer">
-          <p>I work on <a class="choice" href="#software">software</a>, <a class="choice" href="#systems">systems</a> and <a class="choice" href="#data">data</a>. Each project here is recorded from its problem to its result, with its tests and its limits.</p>
-          <div class="actions"><a class="button" href="assets/Ricktom-Paul-Developer-Resume.pdf" download>Download résumé</a><a class="button calm" href="#work">View work</a></div>
-        </div>
+<body id="top">
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="autograph" href="#top" aria-label="Ricktom Paul home"><img src="assets/ricktom-paul.svg" width="180" height="50" alt="Ricktom Paul"></a>
+      <nav class="site-nav" id="navigation" aria-label="Main"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a href="quick.html">Résumé</a></nav>
+      <div class="mast-actions">
+        <button class="term-launch" aria-label="Open terminal" aria-haspopup="dialog" aria-controls="terminal" aria-keyshortcuts="Control+k Meta+k" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg><span>Terminal</span><kbd>Ctrl K</kbd></button>
+        <button class="nav-open" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
       </div>
-      <a class="onward" href="#proof"><span>What do you need done?</span><svg viewBox="0 0 20 60" aria-hidden="true" focusable="false"><path d="M10 0v57M2 49l8 8 8-8"/></svg></a>
-      <figure class="schematic">
-        <svg viewBox="0 0 1200 214" aria-hidden="true" focusable="false" data-build="drawing">
-          <path class="wire" d="M0 211H986"/>
-          <path class="whole" d="M0 11h200v200H0z"/>
-          <path class="later" d="M307 3h200v200H392.400V117.600H307z"/>
-          <path class="core ghost" d="M300 125.600h85.400V211H300z"/>
-          <path class="gate" d="M600 211V85.200h137.800V211h-12V97.200H612V211z"/>
-          <path class="core ghost" d="M626.200 125.600h85.400V211h-85.400z"/>
-          <path class="was" d="M901 12h198v198H901z"/>
-          <path class="core mover" d="M900 125.600h85.400V211H900z"/>
-        </svg>
-        <ol>
-          <li data-build="step"><h2>Problem</h2><p>The main script had grown to <b>1,545&nbsp;KB</b>.</p><code>{ "main.js": 1545 }</code></li>
-          <li data-build="step"><h2>Decision</h2><p>Load the guides, the PDF writer and the account code only when needed.</p><code>await import("./pdf")</code></li>
-          <li data-build="step"><h2>Test</h2><p>The build now fails above <b>500&nbsp;KB</b>.</p><code>if (kb &gt; 500) fail()</code></li>
-          <li data-build="step"><h2>Result</h2><p>The main script fell to <b>282&nbsp;KB</b>.</p><code class="pass">{ "main.js": 282 }</code></li>
-        </ol>
-        <figcaption><span>One change to <a href="travel-map.html">Canada Travel Map</a>. Areas are to scale; the code is simplified.</span> <button class="replay" type="button" hidden>Replay</button></figcaption>
-      </figure>
     </div>
   </header>
-  <script src="opening.js" onerror="document.documentElement.classList.remove('play')"></script>
-
-  <main>
-    <section class="proof" id="proof" aria-labelledby="need">
-      <h2 id="need">What do you need done?</h2>
-      <nav class="switcher" aria-labelledby="need"><a class="choice" href="#software">Build software</a><a class="choice" href="#systems">Improve a system</a><a class="choice" href="#data">Work with data</a></nav>
-      <div class="sheet" data-build="evidence">
-<article class="set" id="software" tabindex="-1" aria-labelledby="software-title">
-        <h3 id="software-title">Built, tested and packaged</h3>
-        <dl>
-          <div><dt>Turn a need into a working program</dt><dd><p>Shop Ledger keeps sales, stock, supplier invoices and customer dues for a grocery shop in Bangladesh. I built it in Bangla and packaged it for Windows, Mac and Android.</p><a class="plain" href="shop-ledger.html">See Shop Ledger</a></dd></div>
-          <div><dt>Test it before it ships</dt><dd><p>Canada Travel Map has 543 tests. They must pass, with a linter, a dependency audit and a size budget, before GitHub Actions publishes the site.</p><a class="plain" href="travel-map.html">See Canada Travel Map</a></dd></div>
-          <div><dt>Work within another service’s limits</dt><dd><p>Winnipeg Transit’s public API allows 100 requests a minute. One server makes the requests for every visitor and sends new bus positions every 3 seconds.</p><a class="plain" href="transit.html">See Winnipeg Live Transit</a></dd></div>
-        </dl>
-      </article>
-      <article class="set" id="systems" tabindex="-1" aria-labelledby="systems-title">
-        <h3 id="systems-title">Start with how people work</h3>
-        <dl>
-          <div><dt>Find out what people need</dt><dd><p>At MetLife Alico I assessed clients’ needs and recommended insurance coverage to match. In Shop Ledger, the owner reads only Bangla, so every screen is in Bangla.</p><a class="plain" href="shop-ledger.html">See Shop Ledger</a></dd></div>
-          <div><dt>Keep records people can trust</dt><dd><p>In Shop Ledger, a mistake is cancelled by a new record, never by an edit. Employees do not receive costs, bank balances or profit. At MetLife Alico I kept client records accurate and followed compliance procedures.</p></dd></div>
-          <div><dt>Follow a procedure under pressure</dt><dd><p>At Siloam Mission I follow access control procedures, report concerns and help resolve conflicts. At the RBC Convention Centre I worked with teammates to keep event service on schedule.</p><a class="plain" href="#experience">See work experience</a></dd></div>
-        </dl>
-      </article>
-      <article class="set" id="data" tabindex="-1" aria-labelledby="data-title">
-        <h3 id="data-title">Checked first, then made readable</h3>
-        <dl>
-          <div><dt>Combine sources honestly</dt><dd><p>Winnipeg’s public data has no bus GPS. I combine the timetable with live delays to estimate each position, and the app tells riders it is an estimate.</p><a class="plain" href="transit.html">See Winnipeg Live Transit</a></dd></div>
-          <div><dt>Put a large set on one screen</dt><dd><p>Canada Travel Map draws the country’s 293 census divisions with D3. Each one has its own guide page.</p><a class="plain" href="https://ricktompaul.github.io/canada-travel/">Open the live map</a></dd></div>
-          <div><dt>Answer questions from real records</dt><dd><p>A language model in Shop Ledger can turn an unusual question into a query. It never writes a number. The ledger calculates the answer.</p><a class="plain" href="shop-ledger.html">See Shop Ledger</a></dd></div>
-        </dl>
-      </article>
+  <dialog class="shell" id="terminal" aria-labelledby="shell-title">
+    <div class="shell-top"><h2 id="shell-title"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> ricktom@portfolio</h2><button type="button" aria-label="Close terminal"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <form class="shell-form">
+      <label for="command"><span aria-hidden="true">~ $</span><span class="sr-only">Enter a command</span></label>
+      <input id="command" placeholder="Type a command" autocomplete="off" autocorrect="off" autocapitalize="none" enterkeyhint="go" spellcheck="false" maxlength="64" autofocus>
+      <button aria-label="Run command"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5v10H4m6-6-6 6 6 6"/></svg></button>
+    </form>
+    <div class="shell-out" aria-live="polite"></div>
+  </dialog>
+  <main id="main">
+    <section class="opening" aria-labelledby="name">
+      <div class="cinema" aria-hidden="true">
+        <img src="assets/sunrise.webp" width="1920" height="1080" fetchpriority="high" alt="">
+        <video muted playsinline preload="none" tabindex="-1" disablepictureinpicture data-src="assets/sunrise.mp4"></video>
       </div>
-      <p class="sr-only" role="status" id="said"></p>
-    </section>
-
-    <section class="work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Four projects, from problem to result</h2>
-      <article class="case" id="shop">
-        <header><h3 style="view-transition-name:shop"><a href="shop-ledger.html">Shop Ledger</a></h3><div><p>Sales, stock and customer credit for a grocery shop in Bangladesh, online or offline.</p><p class="made">TypeScript, React, PostgreSQL, Supabase, Electron</p></div><div class="open"><p>Personal project, 2026</p><div class="actions"><a class="button" href="shop-ledger.html" aria-label="Read the Shop Ledger case study">Read the case study</a></div></div></header>
-        <div class="seen" data-build="work"><figure class="shot"><img src="assets/work/shop-day.webp" srcset="assets/work/shop-day-640.webp 640w, assets/work/shop-day.webp 1200w, assets/work/shop-day-2000.webp 2000w" sizes="(max-width:900px) 92vw, 70vw" width="1200" height="800" alt="Shop Ledger with sample data, translated into English: today’s sales, cash, dues and money in hand" loading="lazy" decoding="async"><figcaption>The daily dashboard, with labels translated for this picture and sample data.</figcaption></figure><figure class="words"><div><p lang="bn">বিক্রি</p><p lang="bn">মজুদ</p><p lang="bn">বাকি</p></div><figcaption>Sales, stock, dues. The shop’s owner reads only Bangla.</figcaption></figure></div>
-        <dl class="record" data-build="record"><div><dt>Problem</dt><dd>The internet drops, but a sale cannot wait.</dd></div><div><dt>Decision</dt><dd>Save each record on the device first, encrypted, and queue it until it can sync.</dd></div><div><dt>Test</dt><dd>286 unit tests cover money, dues, stock, sync and encryption.</dd></div><div><dt>Result</dt><dd>Packaged for Windows, Mac and Android. Selling goes on offline.</dd></div></dl>
-      </article>
-      <article class="case" id="transit">
-        <header><h3 style="view-transition-name:transit"><a href="transit.html">Winnipeg Live Transit</a></h3><div><p>A live map that estimates the position of every city bus, with arrivals and a trip planner.</p><p class="made">Python, FastAPI, WebSocket, JavaScript, MapLibre</p></div><div class="open"><p>Personal project, 2026</p><div class="actions"><a class="button" href="transit.html" aria-label="Read the Winnipeg Live Transit case study">Read the case study</a></div></div></header>
-        <div class="seen" data-build="work"><figure class="budget"><div class="minute" role="img" aria-label="100 squares, one for each request allowed in a minute: 60 for the live map, 30 for visitors’ lookups and 10 spare"></div><figcaption>100 requests allowed each minute. <span class="key map">60 for the map</span> <span class="key look">30 for lookups</span> <span class="key free">10 spare</span></figcaption></figure><figure class="shot"><img src="assets/work/transit-map.webp" srcset="assets/work/transit-map-640.webp 640w, assets/work/transit-map.webp 1200w, assets/work/transit-map-2000.webp 2000w" sizes="(max-width:900px) 92vw, 70vw" width="1200" height="800" alt="Winnipeg Live Transit: a map of downtown Winnipeg with a numbered marker for each bus" loading="lazy" decoding="async"><figcaption>Running locally in timetable mode. Map data © OpenStreetMap contributors.</figcaption></figure></div>
-        <dl class="record" data-build="record"><div><dt>Problem</dt><dd>The city’s public data has no bus GPS, and its API allows 100 requests a minute.</dd></div><div><dt>Decision</dt><dd>One server makes the requests for every visitor and estimates each position from the timetable and live delays.</dd></div><div><dt>Test</dt><dd>116 Python and 7 JavaScript tests run on every push.</dd></div><div><dt>Result</dt><dd>New positions every 3 seconds, marked as estimates. It runs on my own computer, with no public demo yet.</dd></div></dl>
-      </article>
-      <article class="case" id="map">
-        <header><h3 style="view-transition-name:map"><a href="travel-map.html">Canada Travel Map</a></h3><div><p>Mark where you have been, read local guides and plan the next trip, with or without an account.</p><p class="made">React, D3, Supabase, Vite</p></div><div class="open"><p>Personal project, 2026</p><div class="actions"><a class="button" href="travel-map.html" aria-label="Read the Canada Travel Map case study">Read the case study</a><a class="plain" href="https://ricktompaul.github.io/canada-travel/">Open the live map</a></div></div></header>
-        <div class="seen" data-build="work"><figure class="shot"><img src="assets/work/canada-map.webp" srcset="assets/work/canada-map-640.webp 640w, assets/work/canada-map.webp 1200w, assets/work/canada-map-2000.webp 2000w" sizes="92vw" width="1200" height="800" alt="Canada Travel Map: British Columbia, Alberta and Manitoba filled in, 71 of 293 regions visited" loading="lazy" decoding="async"><figcaption>The public site with three provinces marked as an example.</figcaption></figure></div>
-        <dl class="record" data-build="record"><div><dt>Problem</dt><dd>In a country this size, a province says little about where you have been.</dd></div><div><dt>Decision</dt><dd>Use the 293 census divisions, and write one HTML page for each so a static host can serve them.</dd></div><div><dt>Test</dt><dd>543 tests, a linter, a dependency audit and a size budget must pass before it publishes.</dd></div><div><dt>Result</dt><dd>Live on GitHub Pages, with no server to run.</dd></div></dl>
-      </article>
-      <article class="case" id="planner">
-        <header><h3 style="view-transition-name:planner"><a href="planner.html">University Planner</a></h3><div><p>A course planner that checks you can walk between classes in time.</p><p class="made">Java 17, Maven, JUnit</p></div><div class="open"><p>Coursework for COMP 2450, Fall 2026</p><div class="actions"><a class="button" href="planner.html" aria-label="Read the University Planner case study">Read the case study</a></div></div></header>
-        <div class="seen" data-build="work"><figure class="walkmap"><svg class="walk" viewBox="32 531 396 220" role="img" aria-label="Campus map: the program’s 20-step route from Arts Hall to Engineering Hall, and a shorter 8-step route"><g class="halls"><path d="M40 560h120v120H40zM280 560h120v120H280z"/><text x="52" y="586">Arts</text><text x="292" y="586">Engineering</text></g><path class="found" transform="matrix(1 0 0 -1 0 1280)" d="M100 620L100 580L140 580L180 580L180 620L220 620L260 620L260 660L260 700L260 740L300 740L340 740L380 740L420 740L420 700L420 660L420 620L420 580L380 580L340 580L340 620"/><path class="short" transform="matrix(1 0 0 -1 0 1280)" d="M100 620L100 580L340 580L340 620"/></svg></figure><div class="walknote"><p>Arts Hall to Engineering Hall</p><p class="key found">20 steps, the route the program chose</p><p class="key short">8 steps, the shortest</p><p>The course asked for a search built on a stack. It always finishes, but it does not promise the shortest walk, and the program says so.</p></div></div>
-        <dl class="record" data-build="record"><div><dt>Problem</dt><dd>Two classes may touch at 10:00 but sit in buildings too far apart.</dd></div><div><dt>Decision</dt><dd>Check the walk, overlaps and office hours before accepting a change.</dd></div><div><dt>Test</dt><dd>60 JUnit tests cover 93.5% of the lines in the rules and data model.</dd></div><div><dt>Result</dt><dd>Finished, and runs in a terminal. A breadth-first search would fix the long routes.</dd></div></dl>
-      </article>
-      <div class="glance">
-        <h3 id="glance-title">At a glance</h3>
-        <table role="table" aria-labelledby="glance-title" data-build="projects">
-          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Project</th><th role="columnheader" scope="col">Runs on</th><th role="columnheader" scope="col">Data kept in</th><th role="columnheader" scope="col">Automated tests</th><th role="columnheader" scope="col">Status</th></tr></thead>
-          <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row"><a href="shop-ledger.html">Shop Ledger</a></th><td role="cell" data-name="Runs on"><span>Windows, Mac and Android</span></td><td role="cell" data-name="Data kept in"><span>PostgreSQL, with an encrypted copy on the device</span></td><td role="cell" data-name="Automated tests"><span>286 unit tests, plus database role checks</span></td><td role="cell" data-name="Status"><span>Packaged</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row"><a href="transit.html">Winnipeg Live Transit</a></th><td role="cell" data-name="Runs on"><span>Web browser</span></td><td role="cell" data-name="Data kept in"><span>Server memory</span></td><td role="cell" data-name="Automated tests"><span>116 Python and 7 JavaScript tests</span></td><td role="cell" data-name="Status"><span>Runs on my own computer</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row"><a href="travel-map.html">Canada Travel Map</a></th><td role="cell" data-name="Runs on"><span>Web browser</span></td><td role="cell" data-name="Data kept in"><span>The browser, or PostgreSQL with an account</span></td><td role="cell" data-name="Automated tests"><span>543 tests</span></td><td role="cell" data-name="Status"><span><a href="https://ricktompaul.github.io/canada-travel/">Live</a></span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row"><a href="planner.html">University Planner</a></th><td role="cell" data-name="Runs on"><span>Terminal</span></td><td role="cell" data-name="Data kept in"><span>A file on the computer</span></td><td role="cell" data-name="Automated tests"><span>60 JUnit tests</span></td><td role="cell" data-name="Status"><span>Finished</span></td></tr>
-          </tbody>
-        </table>
+      <div class="wrap opening-inner">
+        <div class="intro">
+          <p class="prompt" aria-hidden="true"><span>~ $</span> whoami<i></i></p>
+          <h1 id="name">Ricktom Paul<span aria-hidden="true">.</span></h1>
+          <p class="intro-text">I study computer science at the University of Manitoba. I build software for shop owners, transit riders and students.</p>
+          <div class="actions">
+            <a class="button primary" href="#work">View projects <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+            <a class="button paper" href="assets/Ricktom-Paul-Developer-Resume.pdf" download>Résumé <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+          </div>
+        </div>
+        <div class="horizon">
+          <p class="city"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Winnipeg, MB <span class="local-time" hidden></span></p>
+          <div class="playback" hidden>
+            <button type="button" class="play-toggle">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M5 4v16l14-8z"/></svg>
+              <span>Play intro</span>
+            </button>
+            <div class="progress" aria-hidden="true"><i></i></div>
+            <span class="duration" aria-hidden="true">0:05</span>
+            <button class="skip-film" type="button" hidden>Skip</button>
+          </div>
+        </div>
       </div>
     </section>
-
-    <section class="years" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Work experience</h2>
+    <section id="work" class="wrap block" aria-labelledby="work-title">
+      <div class="section-title" data-reveal><span aria-hidden="true">/01</span><h2 id="work-title">Selected projects</h2></div>
+      <div class="projects">
+        <article class="project" id="shop" data-reveal>
+          <a class="cover" href="shop-ledger.html">
+            <div class="print"><img src="assets/work/shop-day.webp" srcset="assets/work/shop-day-640.webp 640w, assets/work/shop-day.webp 1200w, assets/work/shop-day-2000.webp 2000w" sizes="(max-width:760px) 83vw, 500px" width="1200" height="800" alt="Shop Ledger daily dashboard with example sales and stock, translated into English" loading="lazy" decoding="async"></div>
+            <div class="project-label">Personal project, 2026</div>
+            <h3 style="view-transition-name:shop">Shop Ledger <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          </a>
+          <p>A grocery owner in Bangladesh needs to keep selling when the internet drops. Shop Ledger saves each sale on the device, then syncs when the connection returns.</p>
+          <p class="stack">TypeScript, React, PostgreSQL, Supabase, Electron</p>
+        </article>
+        <article class="project" id="transit" data-reveal>
+          <a class="cover" href="transit.html">
+            <div class="print"><img src="assets/work/transit-map.webp" srcset="assets/work/transit-map-640.webp 640w, assets/work/transit-map.webp 1200w, assets/work/transit-map-2000.webp 2000w" sizes="(max-width:760px) 83vw, 500px" width="1200" height="800" alt="Winnipeg transit map with estimated bus positions" loading="lazy" decoding="async"></div>
+            <div class="project-label">Personal project, 2026</div>
+            <h3 style="view-transition-name:transit">Winnipeg Live Transit <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          </a>
+          <p>Winnipeg publishes timetables and live delays, but no bus GPS coordinates. I combine both feeds to estimate where each bus is every three seconds.</p>
+          <p class="stack">Python, FastAPI, WebSocket, JavaScript, MapLibre</p>
+        </article>
+        <article class="project" id="map" data-reveal>
+          <a class="cover" href="travel-map.html">
+            <div class="print"><img src="assets/work/canada-map.webp" srcset="assets/work/canada-map-640.webp 640w, assets/work/canada-map.webp 1200w, assets/work/canada-map-2000.webp 2000w" sizes="(max-width:760px) 83vw, 500px" width="1200" height="800" alt="Canada Travel Map with three provinces marked as a sample trip" loading="lazy" decoding="async"></div>
+            <div class="project-label">Personal project, 2026</div>
+            <h3 style="view-transition-name:map">Canada Travel Map <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          </a>
+          <p>An interactive travel log for Canada’s 293 census divisions. I cut the main script from 1,545 KB to 282 KB by loading guides and PDF tools on demand.</p>
+          <p class="stack">React, D3, Supabase, Vite</p>
+        </article>
+        <article class="project" id="planner" data-reveal>
+          <a class="cover" href="planner.html">
+            <div class="print"><img src="assets/work/planner-route.webp" srcset="assets/work/planner-route-640.webp 640w, assets/work/planner-route.webp 1200w, assets/work/planner-route-2000.webp 2000w" sizes="(max-width:760px) 83vw, 500px" width="1200" height="800" alt="University Planner showing the walking route between classrooms" loading="lazy" decoding="async"></div>
+            <div class="project-label">Coursework for COMP 2450, Fall 2026</div>
+            <h3 style="view-transition-name:planner">University Planner <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          </a>
+          <p>A pair of classes can fit on a timetable and still be impossible to attend. This Java planner checks walking time between buildings before accepting a change.</p>
+          <p class="stack">Java 17, Maven, JUnit</p>
+        </article>
+      </div>
+      <details class="compare">
+        <summary id="glance-title">Compare the four projects <span aria-hidden="true">+</span></summary>
+        <table aria-labelledby="glance-title" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Project</th><th role="columnheader" scope="col">Runs on</th><th role="columnheader" scope="col">Data kept in</th><th role="columnheader" scope="col">Automated tests</th><th role="columnheader" scope="col">Status</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><a href="shop-ledger.html">Shop Ledger</a></th><td data-name="Runs on" role="cell"><span>Windows, Mac and Android</span></td><td data-name="Data kept in" role="cell"><span>PostgreSQL, with an encrypted copy on the device</span></td><td data-name="Automated tests" role="cell"><span>286 unit tests, plus database role checks</span></td><td data-name="Status" role="cell"><span>Packaged</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="transit.html">Winnipeg Live Transit</a></th><td data-name="Runs on" role="cell"><span>Web browser</span></td><td data-name="Data kept in" role="cell"><span>Server memory</span></td><td data-name="Automated tests" role="cell"><span>116 Python and 7 JavaScript tests</span></td><td data-name="Status" role="cell"><span>Runs on my own computer</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="travel-map.html">Canada Travel Map</a></th><td data-name="Runs on" role="cell"><span>Web browser</span></td><td data-name="Data kept in" role="cell"><span>The browser, or PostgreSQL with an account</span></td><td data-name="Automated tests" role="cell"><span>543 tests</span></td><td data-name="Status" role="cell"><span><a href="https://ricktompaul.github.io/canada-travel/">Live</a></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="planner.html">University Planner</a></th><td data-name="Runs on" role="cell"><span>Terminal</span></td><td data-name="Data kept in" role="cell"><span>A file on the computer</span></td><td data-name="Automated tests" role="cell"><span>60 JUnit tests</span></td><td data-name="Status" role="cell"><span>Finished</span></td></tr>
+</tbody>
+</table>
+      </details>
+    </section>
+    <section id="proof" aria-labelledby="need">
+      <div class="wrap block">
+        <div class="proof-left">
+          <div class="section-title" data-reveal><span aria-hidden="true">/02</span><h2 id="need">How I work</h2></div>
+          <nav aria-labelledby="need" class="switcher"><a class="choice" href="#software">Build software</a><a class="choice" href="#systems">Improve a system</a><a class="choice" href="#data">Work with data</a></nav>
+        </div>
+        <div class="sheet">
+<article aria-labelledby="software-title" class="set" id="software" tabindex="-1">
+<h3 id="software-title">Built, tested and packaged</h3>
+<dl>
+<div><dt>Turn a need into a working program</dt><dd><p>Shop Ledger keeps sales, stock, supplier invoices and customer dues for a grocery shop in Bangladesh. I built it in Bangla and packaged it for Windows, Mac and Android.</p><a class="plain" href="shop-ledger.html">See Shop Ledger</a></dd></div>
+<div><dt>Test it before it ships</dt><dd><p>Canada Travel Map has 543 tests. They must pass, with a linter, a dependency audit and a size budget, before GitHub Actions publishes the site.</p><a class="plain" href="travel-map.html">See Canada Travel Map</a></dd></div>
+<div><dt>Work within another service’s limits</dt><dd><p>Winnipeg Transit’s public API allows 100 requests a minute. One server makes the requests for every visitor and sends new bus positions every 3 seconds.</p><a class="plain" href="transit.html">See Winnipeg Live Transit</a></dd></div>
+</dl>
+</article>
+<article aria-labelledby="systems-title" class="set" id="systems" tabindex="-1">
+<h3 id="systems-title">Start with how people work</h3>
+<dl>
+<div><dt>Find out what people need</dt><dd><p>At MetLife Alico I assessed clients’ needs and recommended insurance coverage to match. In Shop Ledger, the owner reads only Bangla, so every screen is in Bangla.</p><a class="plain" href="shop-ledger.html">See Shop Ledger</a></dd></div>
+<div><dt>Keep records people can trust</dt><dd><p>In Shop Ledger, a mistake is cancelled by a new record, never by an edit. Employees do not receive costs, bank balances or profit. At MetLife Alico I kept client records accurate and followed compliance procedures.</p></dd></div>
+<div><dt>Follow a procedure under pressure</dt><dd><p>At Siloam Mission I follow access control procedures, report concerns and help resolve conflicts. At the RBC Convention Centre I worked with teammates to keep event service on schedule.</p><a class="plain" href="#experience">See work experience</a></dd></div>
+</dl>
+</article>
+<article aria-labelledby="data-title" class="set" id="data" tabindex="-1">
+<h3 id="data-title">Checked first, then made readable</h3>
+<dl>
+<div><dt>Combine sources honestly</dt><dd><p>Winnipeg’s public data has no bus GPS. I combine the timetable with live delays to estimate each position, and the app tells riders it is an estimate.</p><a class="plain" href="transit.html">See Winnipeg Live Transit</a></dd></div>
+<div><dt>Put a large set on one screen</dt><dd><p>Canada Travel Map draws the country’s 293 census divisions with D3. Each one has its own guide page.</p><a class="plain" href="https://ricktompaul.github.io/canada-travel/">Open the live map</a></dd></div>
+<div><dt>Answer questions from real records</dt><dd><p>A language model in Shop Ledger can turn an unusual question into a query. It never writes a number. The ledger calculates the answer.</p><a class="plain" href="shop-ledger.html">See Shop Ledger</a></dd></div>
+</dl>
+</article>
+</div>
+        <p class="sr-only" role="status" id="said"></p>
+      </div>
+    </section>
+    <section class="wrap block years" id="experience" aria-labelledby="experience-title">
+      <div class="section-title" data-reveal><span aria-hidden="true">/03</span><h2 id="experience-title">Work experience</h2></div>
       <ol>
-        <li data-build="job"><p class="when">2026 – Present</p><div><h3>Security Guard</h3><p>Siloam Mission, employed by Tacit Investigation</p></div><p>Follow access control procedures, report concerns and help resolve conflicts.</p></li>
-        <li data-build="job"><p class="when">2026 – Present</p><div><h3>Security Guard</h3><p>GRETA Bar</p></div><p>Address guest concerns calmly and work with staff to keep the venue safe.</p></li>
-        <li data-build="job"><p class="when">2024 – 2026</p><div><h3>Banquet Server / Bartender</h3><p>RBC Convention Centre</p></div><p>Coordinated with teammates to handle guest requests and keep service on schedule.</p></li>
-        <li data-build="job"><p class="when">2024 – 2025</p><div><h3>Bartender</h3><p>Little Brown Jug</p></div><p>Served drinks promptly and followed responsible beverage service regulations.</p></li>
-        <li data-build="job"><p class="when">2021 – 2023</p><div><h3>Sales Executive</h3><p>MetLife Alico</p></div><p>Assessed clients’ needs and recommended insurance coverage to match. Kept client records accurate and followed compliance procedures.</p></li>
-      </ol>
+<li data-reveal><p class="when">2026 – Present</p><div><h3>Security Guard</h3><p>Siloam Mission, employed by Tacit Investigation</p></div><p>Follow access control procedures, report concerns and help resolve conflicts.</p></li>
+<li data-reveal><p class="when">2026 – Present</p><div><h3>Security Guard</h3><p>GRETA Bar</p></div><p>Address guest concerns calmly and work with staff to keep the venue safe.</p></li>
+<li data-reveal><p class="when">2024 – 2026</p><div><h3>Banquet Server / Bartender</h3><p>RBC Convention Centre</p></div><p>Coordinated with teammates to handle guest requests and keep service on schedule.</p></li>
+<li data-reveal><p class="when">2024 – 2025</p><div><h3>Bartender</h3><p>Little Brown Jug</p></div><p>Served drinks promptly and followed responsible beverage service regulations.</p></li>
+<li data-reveal><p class="when">2021 – 2023</p><div><h3>Sales Executive</h3><p>MetLife Alico</p></div><p>Assessed clients’ needs and recommended insurance coverage to match. Kept client records accurate and followed compliance procedures.</p></li>
+</ol>
     </section>
-
-    <section class="know" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills, and where I used them</h2>
+    <section class="wrap block know" id="skills" aria-labelledby="skills-title">
+      <div class="section-title" data-reveal><span aria-hidden="true">/04</span><h2 id="skills-title">Technical skills</h2></div>
       <div class="kinds">
-        <div data-build="skills"><h3>Programming</h3><dl><div><dt>Java</dt><dd>University Planner</dd></div><div><dt>Python</dt><dd>Winnipeg Live Transit</dd></div><div><dt>JavaScript</dt><dd>Winnipeg Live Transit, Canada Travel Map</dd></div><div><dt>TypeScript</dt><dd>Shop Ledger</dd></div><div><dt>SQL</dt><dd>Shop Ledger</dd></div><div><dt>CSS</dt><dd>Canada Travel Map</dd></div></dl><p>Also C++ and R.</p></div>
-        <div data-build="skills"><h3>Web apps</h3><dl><div><dt>React</dt><dd>Shop Ledger, Canada Travel Map</dd></div><div><dt>FastAPI</dt><dd>Winnipeg Live Transit</dd></div><div><dt>REST and WebSocket APIs</dt><dd>Winnipeg Live Transit</dd></div><div><dt>D3</dt><dd>Canada Travel Map</dd></div></dl></div>
-        <div data-build="skills"><h3>Data</h3><dl><div><dt>PostgreSQL</dt><dd>Shop Ledger, Canada Travel Map</dd></div><div><dt>Supabase</dt><dd>Shop Ledger, Canada Travel Map</dd></div><div><dt>Row-level security</dt><dd>Shop Ledger, Canada Travel Map</dd></div><div><dt>Offline-first sync</dt><dd>Shop Ledger</dd></div></dl></div>
-        <div data-build="skills"><h3>Testing and delivery</h3><dl><div><dt>JUnit</dt><dd>University Planner</dd></div><div><dt>GitHub Actions</dt><dd>Winnipeg Live Transit, Canada Travel Map</dd></div><div><dt>GitHub Pages</dt><dd>Canada Travel Map</dd></div><div><dt>Docker</dt><dd>Shop Ledger</dd></div></dl></div>
+<div data-reveal><h3>Programming</h3><dl><div><dt>Java</dt><dd>University Planner</dd></div><div><dt>Python</dt><dd>Winnipeg Live Transit</dd></div><div><dt>JavaScript</dt><dd>Winnipeg Live Transit, Canada Travel Map</dd></div><div><dt>TypeScript</dt><dd>Shop Ledger</dd></div><div><dt>SQL</dt><dd>Shop Ledger</dd></div><div><dt>CSS</dt><dd>Canada Travel Map</dd></div></dl><p>Also C++ and R.</p></div>
+<div data-reveal><h3>Web apps</h3><dl><div><dt>React</dt><dd>Shop Ledger, Canada Travel Map</dd></div><div><dt>FastAPI</dt><dd>Winnipeg Live Transit</dd></div><div><dt>REST and WebSocket APIs</dt><dd>Winnipeg Live Transit</dd></div><div><dt>D3</dt><dd>Canada Travel Map</dd></div></dl></div>
+<div data-reveal><h3>Data</h3><dl><div><dt>PostgreSQL</dt><dd>Shop Ledger, Canada Travel Map</dd></div><div><dt>Supabase</dt><dd>Shop Ledger, Canada Travel Map</dd></div><div><dt>Row-level security</dt><dd>Shop Ledger, Canada Travel Map</dd></div><div><dt>Offline-first sync</dt><dd>Shop Ledger</dd></div></dl></div>
+<div data-reveal><h3>Testing and delivery</h3><dl><div><dt>JUnit</dt><dd>University Planner</dd></div><div><dt>GitHub Actions</dt><dd>Winnipeg Live Transit, Canada Travel Map</dd></div><div><dt>GitHub Pages</dt><dd>Canada Travel Map</dd></div><div><dt>Docker</dt><dd>Shop Ledger</dd></div></dl></div>
+</div>
+    </section>
+    <section class="wrap block learn" id="education" aria-labelledby="education-title">
+      <div class="section-title" data-reveal><span aria-hidden="true">/05</span><h2 id="education-title">Education</h2></div>
+      <div class="schools"><div><h3>Bachelor of Science</h3><p>University of Manitoba</p><p>2024 – Present</p></div><div><h3>Diploma in Management and Leadership</h3><p>Dolphin Training Center</p><p>2020 – 2022</p></div></div>
+<div class="also"><p><b>Languages</b> Fluent in English, Bangla and Hindi</p><p><b>Certifications</b> Manitoba Security Guard Licence and Responsible Serve</p></div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap block">
+        <div class="invitation">
+          <p class="prompt" aria-hidden="true"><span>~ $</span> contact</p>
+          <h2 id="contact-title">Get in touch<span>.</span></h2>
+          <p>Have a role in mind or a question about a project? Send me a note.</p>
+          <div class="address">
+            <a href="mailto:paulricktom@gmail.com">paulricktom@gmail.com</a>
+            <button class="copy-email" type="button" aria-label="Copy email address" title="Copy email address" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg></button>
+            <span role="status" class="copied"></span>
+          </div>
+          <a class="phone" href="tel:+14317888601">431-788-8601</a>
+          <div class="actions">
+            <a class="button primary" href="assets/Ricktom-Paul.vcf" download>Save contact <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            <a class="plain" href="https://github.com/RicktomPaul" rel="me">GitHub <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a class="plain" href="quick.html">Résumé <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+        <div data-reveal class="photo">
+          <figure><img src="assets/ricktom-paul.webp" width="800" height="1000" alt="Ricktom Paul outdoors" loading="lazy"><img src="assets/ricktom-paul.svg" width="180" height="50" alt=""></figure>
+        </div>
       </div>
     </section>
-
-    <section class="learn" id="education" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <div class="schools"><div data-build="school"><h3>Bachelor of Science</h3><p>University of Manitoba</p><p>2024 – Present</p></div><div data-build="school"><h3>Diploma in Management and Leadership</h3><p>Dolphin Training Center</p><p>2020 – 2022</p></div></div>
-      <div class="also" data-build="languages"><p><b>Languages</b> Fluent in English, Bangla and Hindi</p><p><b>Certifications</b> Manitoba Security Guard Licence and Responsible Serve</p></div>
-    </section>
-    </main>
-
-  <footer class="close" id="contact">
-    <h2>Tell me about the job</h2>
-    <p class="mail"><a href="mailto:paulricktom@gmail.com">paulricktom@gmail.com</a></p>
-    <p class="reach"><a href="tel:+14317888601">431-788-8601</a><a href="https://github.com/RicktomPaul" rel="me">GitHub</a><a href="assets/Ricktom-Paul-Developer-Resume.pdf" download>Résumé (PDF)</a></p>
-  </footer>
-  <script src="record.js"></script>
+  </main>
+  <footer class="colophon"><div class="wrap foot-inner"><span>© Ricktom Paul</span><a href="#top">Back to top <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></div></footer>
 </body>
 </html>

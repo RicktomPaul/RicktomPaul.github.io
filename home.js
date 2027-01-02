@@ -1,13 +1,7 @@
-// The switches on the board. Everything else on these pages is plain HTML and works without this file.
-document.documentElement.classList.add('js');
-const said = document.querySelector('.said');
-for (const button of document.querySelectorAll('.switch')) {
-  const part = button.closest('.lane, .feed');
-  button.disabled = false;
-  button.addEventListener('click', () => {
-    const off = part.classList.toggle('off');
-    button.setAttribute('aria-pressed', String(!off));
-    part.closest('.board').querySelector('.arrive')?.classList.remove('arrive');
-    said.textContent = part.querySelector(off ? '.without' : '.with').textContent;
-  });
-}
+(()=>{const d=document.querySelector(".case-demo .said");for(const t of document.querySelectorAll(".case-demo .switch")){const e=t.closest(".feed");e.classList.add("enabled"),t.disabled=!1,t.addEventListener("click",()=>{const s=e.classList.toggle("off");t.setAttribute("aria-pressed",String(!s)),d.textContent=e.querySelector(s?".without":".with").textContent})}const r=document.querySelectorAll(".case-shot .inspect");if(!r.length||!window.HTMLDialogElement?.prototype.showModal)return;const o=document.createElement("dialog");o.className="inspector",o.setAttribute("aria-labelledby","inspection-title"),o.innerHTML=`
+    <div class="inspector-tools">
+      <p id="inspection-title"></p>
+      <button type="button" class="zoom">Zoom in</button>
+      <button type="button" class="dismiss" autofocus>Close</button>
+    </div>
+    <div class="inspector-view" tabindex="0" role="region" aria-label="Screenshot"><img alt=""></div>`,document.body.append(o);const n=o.querySelector(".inspector-view"),i=n.querySelector("img"),c=o.querySelector(".zoom");function l(t){const e=i.getBoundingClientRect(),s=t.target===i?t.clientX-e.left:e.width/2,u=t.target===i?t.clientY-e.top:e.height/2,a=n.classList.toggle("zoomed");c.textContent=a?"Fit image":"Zoom in",a&&(n.scrollLeft=s*(i.clientWidth/e.width-1),n.scrollTop=u*(i.clientHeight/e.height-1))}c.addEventListener("click",l),i.addEventListener("click",l),o.querySelector(".dismiss").addEventListener("click",()=>o.close()),o.addEventListener("click",t=>{(t.target===o||t.target===n)&&o.close()});for(const t of r)t.setAttribute("aria-haspopup","dialog"),t.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const s=t.querySelector("img");o.querySelector("p").textContent=t.querySelector(".shot-tools span").textContent,n.classList.remove("zoomed"),c.textContent="Zoom in",i.alt=s.alt,i.width=2e3,i.height=Math.round(2e3*s.getAttribute("height")/s.getAttribute("width")),i.src=t.href,o.showModal(),matchMedia("(prefers-reduced-motion:reduce)").matches||o.animate([{opacity:0,transform:"translateY(10px) scale(.98)"},{opacity:1,transform:"none"}],{duration:250,easing:"cubic-bezier(.23,1,.32,1)"})})})();
