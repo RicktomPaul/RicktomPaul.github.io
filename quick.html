@@ -19,9 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark-record.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=28237c36b118">
-  <link rel="stylesheet" href="style.css?v=26099325260f">
-  <script src="site.js?v=eb6fc75f0c2f" defer></script>
+  <link rel="stylesheet" href="site.css?v=af866dd9864a">
+  <link rel="stylesheet" href="style.css?v=f268d672e06f">
+  <script src="site.js?v=22b606ac3231" defer></script>
   <script src="main.js?v=9d3ff17b2587" defer></script>
 </head>
 <body id="top">
@@ -29,26 +29,32 @@
   <header class="mast">
     <div class="wrap mast-inner">
       <a class="autograph" href="index.html#top" aria-label="Ricktom Paul home"><img src="assets/ricktom-paul.svg" width="180" height="50" alt="Ricktom Paul"></a>
-      <nav class="site-nav" id="navigation" aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a><a href="quick.html" aria-current="page">Résumé</a></nav>
+      <nav class="site-nav" id="navigation" aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a><a href="quick.html" aria-current="page">Résumé</a></nav>
       <div class="mast-actions">
-        <button class="term-launch" aria-label="Open terminal" aria-haspopup="dialog" aria-controls="terminal" aria-keyshortcuts="Control+k Meta+k" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg><span>Terminal</span><kbd>Ctrl K</kbd></button>
+        <button class="term-launch" type="button" aria-label="Quick links" aria-haspopup="dialog" aria-controls="terminal" aria-keyshortcuts="Control+k Meta+k" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>Quick links</span><kbd aria-hidden="true">Ctrl K</kbd></button>
         <button class="nav-open" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
       </div>
     </div>
   </header>
   <dialog class="shell" id="terminal" aria-labelledby="shell-title">
-    <div class="shell-top"><h2 id="shell-title"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> ricktom@portfolio</h2><button type="button" aria-label="Close terminal"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <form class="shell-form">
-      <label for="command"><span aria-hidden="true">~ $</span><span class="sr-only">Enter a command</span></label>
-      <input id="command" placeholder="Type a command" autocomplete="off" autocorrect="off" autocapitalize="none" enterkeyhint="go" spellcheck="false" maxlength="64" autofocus>
-      <button aria-label="Run command"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5v10H4m6-6-6 6 6 6"/></svg></button>
-    </form>
-    <div class="shell-out" aria-live="polite"></div>
+    <div class="shell-top">
+      <h2 id="shell-title">Quick links</h2>
+      <button type="button" aria-label="Close quick links"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="shell-form" role="search">
+      <label for="command" class="sr-only">Search quick links</label>
+      <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="command" placeholder="Search links" aria-controls="quick-results" aria-describedby="quick-help" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+    </div>
+    <p id="quick-help" class="sr-only">Use the arrow keys to browse links or press Enter to open the first result.</p>
+    <p class="shell-status sr-only" role="status"></p>
+    <nav class="shell-out" id="quick-results" aria-label="Quick links"></nav>
+    <p class="shell-empty" hidden>No links found. Try “résumé” or “contact”.</p>
   </dialog>
   <main class="wrap cv" id="main">
     <div class="cv-intro" id="about">
       <div>
-        <p class="cv-path" aria-hidden="true">~/resume</p>
+        <p class="cv-path" aria-hidden="true">Résumé</p>
         <h1 id="name">Ricktom Paul</h1>
         <p class="cv-summary">Computer science student in Winnipeg, Manitoba</p>
       </div>
@@ -104,7 +110,7 @@
           <p class="cv-tech">Python, FastAPI, JavaScript, WebSocket</p>
           <ul>
             <li>Built a trip planner and a live map that estimates bus positions from timetables and delays.<span class="screen-note"> It runs locally. The city does not provide bus GPS data.</span></li>
-            <li>Used one server for all visitors to stay within the public API’s limit of 100 requests a minute.</li>
+            <li>Built a shared poller to keep requests below the transit API’s 100-per-minute limit.</li>
             <li>Set up GitHub Actions to run 116 Python and 7 JavaScript tests on every push.</li>
           </ul>
         </article>
